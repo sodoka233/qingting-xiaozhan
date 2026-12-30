@@ -1935,6 +1935,10 @@ button {
   width: min(460px, 100%);
 }
 
+.xp-dialog.is-xwide {
+  width: min(700px, 100%);
+}
+
 @keyframes dlg-pop {
   from {
     transform: scale(0.975);
@@ -3865,8 +3869,1555 @@ button {
   }
 }
 
-</style>
-    </head>
+/* css/game.css */
+/* ==========================================================================
+   game.css · 剧情交互补充样式
+   保持 2003 年旧网页与 Windows XP 外壳的视觉语言：细边框、米黄提示、
+   像素式按钮，不使用现代玻璃拟态。
+   ========================================================================== */
+
+/* ---------- 任务栏时钟与日期气泡 ---------- */
+
+.tray {
+  position: relative;
+}
+
+.tray-clock {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 4px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-tahoma);
+  font-size: 12px;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.tray-clock:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.tray-clock:active {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.tray-clock:focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: -2px;
+}
+
+.tray-clock.is-anomaly {
+  color: #ffe2d8;
+  text-shadow: 0 0 4px rgba(255, 130, 100, 0.85);
+  animation: clock-anomaly 1.6s ease;
+}
+
+@keyframes clock-anomaly {
+  0% { opacity: 0.55; }
+  18% { opacity: 1; }
+  34% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.tray-date-pop {
+  position: absolute;
+  right: 2px;
+  bottom: calc(100% + 6px);
+  z-index: 320;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 154px;
+  padding: 5px 8px;
+  background: #ffffe1;
+  border: 1px solid #6f6a4a;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.32);
+  color: #222;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tray-date-pop[hidden] {
+  display: none;
+}
+
+.tray-date-main {
+  font-weight: 700;
+  color: #1b3f66;
+}
+
+.tray-date-sub {
+  color: #5c5a52;
+  font-family: var(--font-tahoma);
+  font-size: 11px;
+}
+
+/* ---------- 状态栏“提示”按钮 ---------- */
+
+.status-hint {
+  flex: 0 0 auto;
+  align-self: stretch;
+  height: calc(100% - 2px);
+  margin: 1px 0 1px 2px;
+  padding: 0 8px;
+  background: #ece9d8;
+  border: 1px solid #b9b5a7;
+  border-right-color: #fff;
+  border-bottom-color: #fff;
+  color: #1b3f66;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.status-hint:hover {
+  background: #fffbe8;
+}
+
+.status-hint:active {
+  background: #e2dcc2;
+  border-color: #8f8a77 #fff #fff #8f8a77;
+}
+
+.status-hint:focus-visible {
+  outline: 1px dotted #1b3f66;
+  outline-offset: -3px;
+}
+
+.status-hint.has-new {
+  background: #fff3c4;
+  animation: hint-pulse 1.7s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { background: #fff3c4; }
+  50% { background: #ffe7a0; }
+}
+
+/* ---------- 提示气泡 / 轻提示 ---------- */
+
+.hint-bubble {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 70;
+  width: min(430px, calc(100% - 20px));
+  padding: 8px 10px 7px;
+  background: #ffffe1;
+  border: 1px solid #786c34;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.28);
+  color: #262626;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.hint-bubble[hidden] {
+  display: none;
+}
+
+.hint-bubble.is-show {
+  opacity: 1;
+  transform: none;
+}
+
+.hint-bubble.is-auto {
+  border-style: dashed;
+}
+
+.hint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hint-title {
+  color: #7a4b00;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.hint-close {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #6a5a2a;
+  font-size: 16px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.hint-close:hover {
+  border-color: #b7a86a;
+  background: #fff8c8;
+}
+
+.hint-text {
+  margin: 4px 0 6px;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.hint-foot {
+  text-align: right;
+}
+
+.hint-next {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1b4f9c;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hint-next:hover {
+  color: #0d2f72;
+}
+
+.game-toast {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 75;
+  max-width: min(370px, calc(100% - 20px));
+  padding: 6px 10px;
+  background: #ffffe1;
+  border: 1px solid #786c34;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.24);
+  color: #2a2a2a;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.65;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.game-toast[hidden] {
+  display: none;
+}
+
+.game-toast.is-show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 桌面图标“新文件”角标 ---------- */
+
+.desk-icon {
+  position: relative;
+}
+
+.desk-icon.has-notice::after {
+  content: attr(data-notice);
+  position: absolute;
+  top: 1px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  background: #d63a2a;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font: 700 10px/15px Tahoma, sans-serif;
+  text-align: center;
+}
+
+/* ---------- 轻微画面异常 ---------- */
+
+.desktop.fx-flicker .browser-window {
+  animation: fx-window-flicker 0.52s ease;
+}
+
+.desktop.fx-noise .viewport::after,
+.desktop.fx-dim .viewport::after,
+.desktop.fx-warm .viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.desktop.fx-noise .viewport::after {
+  background-image: repeating-conic-gradient(rgba(20, 20, 30, 0.07) 0% 25%, transparent 0% 50%);
+  background-size: 3px 3px;
+  animation: fx-fade 0.5s steps(3) forwards;
+}
+
+.desktop.fx-dim .viewport::after {
+  background: rgba(26, 36, 58, 0.1);
+  animation: fx-fade 0.6s ease forwards;
+}
+
+.desktop.fx-warm .viewport::after {
+  background: rgba(255, 205, 150, 0.08);
+  animation: fx-fade 0.7s ease forwards;
+}
+
+@keyframes fx-window-flicker {
+  0% { filter: brightness(1); }
+  22% { filter: brightness(0.86); }
+  46% { filter: brightness(0.96); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes fx-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ---------- 首页访问计数异常 ---------- */
+
+.counter-wrap.is-anomalous .counter {
+  filter: hue-rotate(-32deg) saturate(0.9);
+  animation: counter-shift 0.7s ease;
+}
+
+.counter-wrap.is-anomalous .counter span:nth-last-child(2) {
+  color: #ffd9cf;
+}
+
+.counter-echo {
+  margin: 5px 0 0;
+  color: #9a4e4e;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@keyframes counter-shift {
+  0% { transform: translateY(-1px); }
+  50% { transform: translateX(1px); }
+  100% { transform: none; }
+}
+
+/* ---------- 随笔补记 ---------- */
+
+.article-extra {
+  margin: 10px 0 8px;
+  padding: 8px 11px 7px;
+  background: #fbf6ee;
+  border-left: 2px dashed #b58a78;
+  color: #40352f;
+}
+
+.article-extra-tag {
+  margin-bottom: 4px;
+  color: #9a4e4e;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+.article-extra p {
+  margin: 0 0 5px;
+  line-height: 1.9;
+  text-indent: 2em;
+}
+
+.article-extra p:last-child {
+  margin-bottom: 0;
+}
+
+.article-extra strong {
+  color: #7a2f2f;
+}
+
+/* ---------- 留言本 · 来自明天的留言 ---------- */
+
+.gb-entry.is-tomorrow {
+  margin: 8px 0 10px;
+  padding: 8px 9px 7px;
+  background: #f7f4fb;
+  border: 1px dashed #b9a8c9;
+}
+
+.gb-entry.is-tomorrow .gb-name {
+  color: #5c3f86;
+}
+
+.gb-badge-future {
+  background: #f0e6ff;
+  border-color: #c2b2dc;
+  color: #5c3f86;
+}
+
+.gb-tomorrow-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.gb-tomorrow-note {
+  color: #7d7285;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.gb-open-btn {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  background: #ece9d8;
+  border: 1px solid #b9b5a7;
+  border-radius: 2px;
+  color: #1b3f66;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: default;
+}
+
+.gb-open-btn:hover {
+  background: #fffbe8;
+  border-color: #9a8f66;
+}
+
+.gb-open-btn:active {
+  background: #e2dcc2;
+}
+
+.gb-open-btn:focus-visible {
+  outline: 1px dotted #1b3f66;
+  outline-offset: 2px;
+}
+
+/* ---------- 软件下载 · 未知来源条目 ---------- */
+
+.soft-row-unknown td {
+  background: #fffaf0 !important;
+}
+
+.soft-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  background: #fff1d6;
+  border: 1px solid #d9b26a;
+  color: #9a5a12;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+.dl-done {
+  color: #6b7a6b;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dl-archive-note {
+  margin: 6px 0 0;
+  color: #9a4e13;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* ---------- 镜像站 ---------- */
+
+.mirror-site .site-tagline {
+  color: #5d6f7d;
+}
+
+.mirror-link-lost {
+  color: #9a9a94 !important;
+  text-decoration: line-through !important;
+}
+
+.mirror-utils-dead {
+  color: #8a8a83;
+}
+
+.mirror-whisper {
+  margin: 6px 0;
+  color: #7a6a74;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.mirror-notice {
+  background: #fbf3e6;
+  border-color: #cbb184;
+}
+
+.mirror-notice .notice-hd {
+  color: #8a2f2f;
+}
+
+.mirror-countdown {
+  color: #8a2f2f;
+  font-family: var(--font-tahoma);
+  letter-spacing: 0.5px;
+}
+
+.mirror-notice strong {
+  font-family: var(--font-tahoma);
+}
+
+.tag-mirror {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 3px;
+  background: #f0e6ff;
+  border: 1px solid #c2b2dc;
+  color: #5c3f86;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.mirror-missing-block {
+  padding: 8px 10px;
+  background: #f7f4ef;
+  border: 1px dashed #bdb4a8;
+  color: #5c554d;
+}
+
+.mirror-missing-block p {
+  text-indent: 0;
+}
+
+.mirror-site .welcome {
+  background: linear-gradient(to bottom, #f4f8f4 0%, #ffffff 100%);
+}
+
+.mirror-site .news-date {
+  color: #7a6a74;
+}
+
+.mirror-footer .footer-small {
+  color: #7d7285;
+}
+
+.mirror-gone-box {
+  padding: 12px;
+}
+
+/* 镜像留言本的“回复” */
+
+.gb-reply {
+  margin: 5px 0 2px 10px;
+  padding: 4px 8px;
+  background: #f3f1ea;
+  border-left: 2px solid #b9ad95;
+  color: #4d4438;
+  font-size: 12px;
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+.gb-reply-tag {
+  color: #1f6b46;
+  font-weight: 700;
+}
+
+/* ---------- 最终章：最后一条留言与验证 ---------- */
+
+.final-panel {
+  margin: 0 0 12px;
+  padding: 10px;
+  background: #f7f4fb;
+  border: 1px solid #b9a8c9;
+}
+
+.final-backup {
+  margin-bottom: 8px;
+  padding: 8px 9px;
+  background: #fff7e8;
+  border: 1px solid #d9c08d;
+  color: #4b4531;
+  line-height: 1.75;
+}
+
+.final-backup-hd {
+  margin-bottom: 3px;
+  color: #8a2f2f;
+  font-weight: 700;
+}
+
+.final-backup p {
+  margin: 2px 0;
+}
+
+.final-countdown-line strong {
+  color: #8a2f2f;
+  font-family: var(--font-tahoma);
+}
+
+.final-last {
+  margin-bottom: 10px;
+  padding: 9px 10px;
+  background: #fff;
+  border: 1px solid #b7a6c9;
+}
+
+.final-last-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: #5c3f86;
+  font-weight: 700;
+}
+
+.final-last-text {
+  margin: 2px 0 4px;
+  color: #3a2c4f;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.final-last-note {
+  margin: 0;
+  color: #7d7285;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.final-form {
+  padding: 9px 10px;
+  background: #fff;
+  border: 1px solid #a9a595;
+}
+
+.final-form-hd {
+  margin: 0 0 6px;
+  color: #1c4f6b;
+  font-weight: 700;
+}
+
+.final-row {
+  margin: 0 0 7px;
+}
+
+.final-label {
+  display: block;
+  margin-bottom: 3px;
+  color: #222;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.final-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.final-hint {
+  color: #8a8a83;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.final-feedback {
+  min-height: 18px;
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.final-feedback.is-error {
+  color: #a33a2f;
+}
+
+.final-feedback.is-ok {
+  color: #1f6b46;
+  font-weight: 700;
+}
+
+.gb-final-teaser {
+  margin-top: 10px;
+  padding: 8px 9px;
+  background: #f7f4fb;
+  border: 1px dashed #b9a8c9;
+}
+
+.gb-final-teaser .gb-text {
+  color: #3a2c4f;
+  font-weight: 700;
+}
+
+/* ---------- 小城气象站 ---------- */
+
+.wx-logo {
+  display: inline-flex;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #7c97aa;
+  box-shadow: 0 0 0 1px #fff;
+  background: #bfe3f5;
+}
+
+.wx-logo svg {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.wx-top .site-name {
+  color: #1d5682;
+}
+
+.wx-utils {
+  color: #6d7a83;
+  font-size: 11px;
+}
+
+.wx-table th {
+  white-space: nowrap;
+}
+
+.wx-row-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  background: #f0e6ff;
+  border: 1px solid #c2b2dc;
+  color: #5c3f86;
+  font-size: 10px;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+.wx-archive-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.wx-archive-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0 4px 10px;
+  border-bottom: 1px dotted #d2d0c6;
+  position: relative;
+  line-height: 1.7;
+}
+
+.wx-archive-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #3c7a9c;
+  font-weight: 700;
+}
+
+.wx-status {
+  flex: 0 0 auto;
+  color: #7a8a7a;
+  font-size: 11px;
+}
+
+.wx-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0 4px;
+}
+
+.wx-label {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.wx-input {
+  flex: 1 1 140px;
+  min-width: 110px;
+  width: auto;
+}
+
+.wx-msg {
+  min-height: 18px;
+  margin: 4px 0 0;
+  color: #a33a2f;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.wx-note {
+  margin: 4px 0 0;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.wx-note-box {
+  margin-top: 9px;
+  padding: 8px 9px;
+  background: #f4f7f4;
+  border: 1px dashed #9fb19f;
+  color: #32443a;
+  line-height: 1.85;
+}
+
+.wx-note-hd {
+  margin: 0 0 3px;
+  color: #2f5d45;
+  font-weight: 700;
+}
+
+.wx-sign {
+  margin: 4px 0 0;
+  color: #6b7a6b;
+  font-size: 11px;
+  text-align: right;
+}
+
+.wx-url {
+  margin: 4px 0;
+  padding: 3px 6px;
+  background: #fff;
+  border: 1px solid #b5b1a3;
+  font-family: var(--font-tahoma);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.wx-snapshot {
+  padding: 8px;
+  background: #eef3f6;
+  border: 2px solid #8aa0b0;
+}
+
+.wx-snap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+  color: #4d6474;
+  font-family: var(--font-tahoma);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.wx-snap-page {
+  padding: 9px 10px;
+  background: #fff;
+  border: 1px solid #9fb2c0;
+}
+
+.wx-snap-title {
+  margin-bottom: 5px;
+  color: #1f5f86;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wx-snap-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  background: #f0e6ff;
+  border: 1px solid #c2b2dc;
+  color: #5c3f86;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+.wx-snap-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #333;
+  line-height: 1.9;
+}
+
+.wx-snap-foot {
+  margin: 6px 0 0;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.wx-locked {
+  line-height: 1.9;
+}
+
+.wx-notice-odd {
+  background: #fbf3e6;
+  border-color: #cbb184;
+}
+
+.wx-notice-odd .notice-hd {
+  color: #8a2f2f;
+}
+
+/* ---------- 网页备份查看器（Archive 0.9） ---------- */
+
+.archive-viewer {
+  color: #222;
+  font-size: 12px;
+}
+
+.arc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.arc-file {
+  line-height: 1.6;
+  color: #333;
+}
+
+.arc-file small {
+  color: #777;
+}
+
+.arc-diff-btn {
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.arc-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.arc-panel {
+  min-width: 0;
+  padding: 5px;
+  background: #e9eef1;
+  border: 1px solid #8a9aa6;
+}
+
+.arc-panel-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+  color: #3d4c57;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.arc-panel-hd code {
+  padding: 0 3px;
+  background: #fff;
+  border: 1px solid #b5c0c7;
+  font-family: var(--font-tahoma);
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.arc-panel-hd small {
+  margin-left: auto;
+  color: #6d7b85;
+  white-space: nowrap;
+}
+
+.arc-tag {
+  padding: 0 4px;
+  background: #2f6c8f;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.arc-tag-b {
+  background: #6a4f86;
+}
+
+.arc-doc {
+  padding: 8px 9px;
+  background: #fff;
+  border: 1px solid #b8c2c8;
+  font-family: "SimSun", "宋体", serif;
+  line-height: 1.8;
+}
+
+.arc-doc-title {
+  margin-bottom: 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #d5dde2;
+  color: #1f5f86;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.arc-line {
+  margin: 3px 0;
+}
+
+.arc-notice {
+  margin: 4px 0;
+  padding: 4px 6px;
+  background: #f7f4e8;
+  border: 1px solid #ddd3b4;
+  color: #4b4531;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.arc-diff {
+  padding: 0 1px;
+}
+
+.show-diff .arc-diff {
+  background: #fff3a6;
+  box-shadow: 0 0 0 1px #e0b84a;
+}
+
+.show-diff .arc-diff[data-diff="stop"] {
+  background: #ffe0d8;
+  box-shadow: 0 0 0 1px #cf7a66;
+}
+
+.arc-gap {
+  display: none;
+  padding: 0 4px;
+  background: #fff0ec;
+  border: 1px dashed #cf7a66;
+  color: #a33a2f;
+  font-size: 11px;
+}
+
+.show-diff .arc-gap {
+  display: block;
+}
+
+.arc-foot-comment {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px dotted #c8c2b2;
+  color: #8a8a83;
+  font-family: var(--font-tahoma);
+  font-size: 10.5px;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.arc-foot-comment strong {
+  color: #8a2f2f;
+}
+
+.arc-hint {
+  margin: 7px 0 0;
+  color: #6a685f;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* ---------- 隐藏彩蛋页 ---------- */
+
+.egg-page {
+  max-width: 720px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 22px 22px 30px;
+  background: #fdfdf6;
+  color: #222;
+  font-family: "SimSun", "宋体", serif;
+  font-size: 13px;
+  line-height: 1.9;
+  box-sizing: border-box;
+}
+
+.egg-top {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #245f8f;
+}
+
+.egg-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 1px 6px;
+  background: #eef3f8;
+  border: 1px solid #8aa6bd;
+  color: #245f8f;
+  font-family: var(--font-tahoma);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.egg-title {
+  margin: 0 0 8px;
+  color: #173f5b;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+.egg-lead {
+  margin: 0;
+  color: #4d4d4d;
+}
+
+.egg-table {
+  width: 100%;
+  margin: 14px 0;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12px;
+}
+
+.egg-table th,
+.egg-table td {
+  padding: 6px 8px;
+  border: 1px solid #9aa8b2;
+  line-height: 1.7;
+  text-align: left;
+  vertical-align: top;
+}
+
+.egg-table th {
+  background: #e9f0f5;
+  color: #1f4d6b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.egg-table td:first-child {
+  color: #5c3f86;
+  font-family: var(--font-tahoma);
+  white-space: nowrap;
+}
+
+.egg-page p {
+  margin: 8px 0;
+  text-indent: 2em;
+}
+
+.egg-small {
+  color: #6a6a62;
+  font-size: 12px;
+}
+
+.egg-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 10px;
+}
+
+.egg-links a {
+  color: #1b4f9c;
+  text-decoration: underline;
+}
+
+.egg-foot {
+  margin-top: 18px !important;
+  padding-top: 8px;
+  border-top: 1px dotted #c8c2b2;
+  color: #8a8a83;
+  font-size: 11px;
+  text-align: center;
+  text-indent: 0 !important;
+}
+
+/* ---------- 结局页 ---------- */
+
+.ending-site {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 18px 26px;
+  box-sizing: border-box;
+}
+
+.ending-disconnect {
+  margin-bottom: 14px;
+}
+
+.ending-card {
+  padding: 16px 18px;
+  background: #fdfdf6;
+  border: 2px solid #8a9aa6;
+  box-shadow: 3px 3px 0 #d5d2c8;
+  color: #2a2a2a;
+  line-height: 1.85;
+}
+
+.ending-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 1px 6px;
+  background: #eef3f8;
+  border: 1px solid #8aa6bd;
+  color: #245f8f;
+  font-family: var(--font-tahoma);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.ending-title {
+  margin: 0 0 8px;
+  color: #173f5b;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.ending-card p {
+  margin: 0 0 7px;
+  text-indent: 2em;
+}
+
+.ending-card p.ending-lead,
+.ending-thanks {
+  text-indent: 0;
+}
+
+.ending-lead {
+  color: #5c3f86;
+  font-weight: 700;
+}
+
+.ending-stats {
+  width: 100%;
+  max-width: 430px;
+  margin: 10px 0 12px;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12px;
+}
+
+.ending-stats th,
+.ending-stats td {
+  padding: 4px 8px;
+  border: 1px solid #b9b5a7;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.ending-stats th {
+  width: 110px;
+  background: #ece9d8;
+  color: #3d3d3d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ending-odd {
+  margin: 10px 0 12px;
+  padding: 9px 10px;
+  background: #f7f4fb;
+  border: 1px dashed #b9a8c9;
+}
+
+.ending-odd p {
+  margin: 3px 0;
+  font-size: 12px;
+  line-height: 1.8;
+  text-indent: 0;
+}
+
+.ending-counter {
+  color: #3a2c4f;
+  font-weight: 700;
+}
+
+.counter-inline {
+  display: inline-block;
+  padding: 1px 5px;
+  background: #1b1b1b;
+  border: 1px solid #555;
+  color: #ffe27a;
+  font-family: var(--font-tahoma);
+  letter-spacing: 2px;
+}
+
+.ending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.ending-thanks {
+  margin: 6px 0 0;
+  color: #6a685f;
+  font-size: 12px;
+}
+
+.ending-foot {
+  margin-top: 12px;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ---------- 控制面板 / 章节回顾 / 历史记录 ---------- */
+
+.dlg-subhead {
+  margin: 8px 0 2px;
+}
+
+.ctl-group {
+  margin: 10px 0 4px;
+  padding: 8px 9px;
+  background: #f6f4ea;
+  border: 1px solid #c8c3b2;
+}
+
+.ctl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.ctl-row input[type="checkbox"] {
+  margin: 0;
+}
+
+.ctl-row input[type="range"] {
+  flex: 1 1 120px;
+  min-width: 100px;
+  accent-color: #2f6fb5;
+}
+
+.ctl-label {
+  flex: 0 0 auto;
+}
+
+.ctl-value {
+  flex: 0 0 38px;
+  color: #1b3f66;
+  font-family: var(--font-tahoma);
+  font-size: 11px;
+  text-align: right;
+}
+
+.ctl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.ctl-tip {
+  color: #8a8a83;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dlg-future-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 3px;
+  background: #f3e9ff;
+  border: 1px solid #c2b2dc;
+  color: #5c3f86;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.dlg-list-item.is-future {
+  background: #faf7ff;
+}
+
+.recap-list {
+  margin: 6px 0 8px;
+  padding-left: 20px;
+}
+
+.recap-item {
+  margin: 0 0 7px;
+  line-height: 1.7;
+}
+
+.recap-title {
+  color: #1c4f6b;
+  font-weight: 700;
+}
+
+.recap-item.is-locked .recap-title {
+  color: #8a8a83;
+}
+
+.recap-item.is-locked .recap-text {
+  color: #9a9a93;
+}
+
+.recap-text {
+  color: #3a3a3a;
+  font-size: 11.5px;
+}
+
+.recap-clue-head {
+  margin: 6px 0 3px;
+  font-weight: 700;
+}
+
+.recap-clues {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.8;
+}
+
+.recap-clues li {
+  margin-bottom: 3px;
+}
+
+.recap-clue-empty {
+  margin-left: -18px;
+  color: #8a8a83;
+  list-style: none;
+}
+
+.notice-final {
+  margin-bottom: 10px;
+}
+
+/* ---------- 小屏幕适配 ---------- */
+
+@media (max-width: 720px) {
+  .status-hint {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .hint-bubble {
+    right: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: auto;
+    font-size: 12px;
+  }
+
+  .game-toast {
+    top: 6px;
+    right: 6px;
+    left: 6px;
+    max-width: none;
+  }
+
+  .tray-date-pop {
+    right: -2px;
+  }
+
+  .arc-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .arc-panel-hd small {
+    margin-left: 0;
+    white-space: normal;
+  }
+
+  .ending-site {
+    padding: 12px 12px 20px;
+  }
+
+  .ending-card {
+    padding: 12px 12px;
+  }
+
+  .ending-title {
+    font-size: 19px;
+  }
+
+  .final-last-text {
+    font-size: 13px;
+  }
+
+  .egg-page {
+    padding: 16px 14px 24px;
+  }
+
+  .egg-title {
+    font-size: 18px;
+  }
+
+  .wx-form .retro-btn {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .tray-clock {
+    padding: 0 2px;
+    font-size: 11px;
+  }
+
+  .tray {
+    gap: 2px;
+    padding-right: 4px;
+  }
+}
+
+/* ---------- 减少动态效果 ---------- */
+
+.reduce-motion .hint-bubble,
+.reduce-motion .game-toast,
+.reduce-motion .tray-clock.is-anomaly,
+.reduce-motion .status-hint.has-new,
+.reduce-motion .counter-wrap.is-anomalous .counter,
+.reduce-motion .desktop.fx-flicker .browser-window,
+.reduce-motion .desktop.fx-noise .viewport::after,
+.reduce-motion .desktop.fx-dim .viewport::after,
+.reduce-motion .desktop.fx-warm .viewport::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.reduce-motion .desktop.fx-noise .viewport::after,
+.reduce-motion .desktop.fx-flicker .browser-window {
+  display: none;
+}
+  </style>
+</head>
 <body>
 
   <!-- ============ 原创图标库（内联 SVG 精灵） ============ -->
@@ -4197,6 +5748,8 @@ button {
         <main id="page-content" class="page-content" tabindex="-1">
           <!-- 页面内容由 js/pages.js 注入 -->
         </main>
+        <div class="game-toast" id="game-toast" role="status" aria-live="polite" hidden></div>
+        <div class="hint-bubble" id="hint-bubble" role="status" aria-live="polite" hidden></div>
       </div>
 
       <footer class="statusbar" id="statusbar">
@@ -4207,6 +5760,7 @@ button {
         <div class="status-progress" id="status-progress" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
+        <button class="status-hint" id="status-hint" type="button" title="查看当前提示" aria-label="查看当前提示">提示</button>
         <div class="status-zone" title="Internet 区域">
           <svg aria-hidden="true"><use href="#i-globe"/></svg><span>Internet</span>
         </div>
@@ -4275,7 +5829,8 @@ button {
         <button class="tray-sound" id="tray-sound" type="button" title="系统声音：开" aria-label="切换系统声音" aria-pressed="true">
           <svg aria-hidden="true"><use href="#i-sound"/></svg>
         </button>
-        <span class="tray-clock" id="tray-clock" title="2003年6月18日">20:03</span>
+        <button class="tray-clock" id="tray-clock" type="button" title="2003年6月18日 星期三" aria-label="当前时间 20:03，2003年6月18日 星期三，点击查看日期">20:03</button>
+        <div class="tray-date-pop" id="tray-date-pop" role="tooltip" hidden></div>
       </div>
     </footer>
   </div>
@@ -4300,6 +5855,129 @@ button {
   </noscript>
 
   <script>
+/* js/save.js */
+/* ==========================================================================
+   save.js · SaveManager
+   带版本号的本地存档封装（localStorage）。只保存游戏内虚拟状态，
+   不收集任何现实中的个人信息；不读取真实电脑文件系统。
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var QT = (window.QT = window.QT || {});
+  var VERSION = 3;
+  var KEY = 'qingteng.save.v3';
+  var LEGACY_KEYS = ['qingteng.shell.v1'];
+  var resetting = false;
+
+  function safeStorage() {
+    try {
+      var st = window.localStorage;
+      if (!st) return null;
+      return st;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function readJSON(key) {
+    var st = safeStorage();
+    if (!st) return null;
+    try {
+      var raw = st.getItem(key);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  QT.Save = {
+    VERSION: VERSION,
+    KEY: KEY,
+
+    /** 读取存档数据对象；优先读取当前版本，失败时尝试迁移旧版（无版本号）存档 */
+    load: function () {
+      var current = readJSON(KEY);
+      if (current) {
+        if (current.version === VERSION && current.data && typeof current.data === 'object' && !Array.isArray(current.data)) {
+          return current.data;
+        }
+        // 未来版本或损坏的存档：不猜测字段，直接视为全新存档，但先备份原文本
+        try {
+          if (current.version !== VERSION && current.data && typeof current.data === 'object') {
+            return current.data;
+          }
+        } catch (err) {}
+      }
+      for (var i = 0; i < LEGACY_KEYS.length; i++) {
+        var legacy = readJSON(LEGACY_KEYS[i]);
+        if (legacy) return legacy;
+      }
+      return {};
+    },
+
+    /** 写入当前版本存档；返回是否成功 */
+    save: function (data) {
+      var st = safeStorage();
+      if (!st) return false;
+      try {
+        st.setItem(KEY, JSON.stringify({
+          version: VERSION,
+          savedAt: Date.now(),
+          data: data || {}
+        }));
+        return true;
+      } catch (err) {
+        return false;
+      }
+    },
+
+    /** 读取存档写入时间（毫秒），没有则为 0 */
+    savedAt: function () {
+      var current = readJSON(KEY);
+      return current && Number(current.savedAt) ? Number(current.savedAt) : 0;
+    },
+
+    /** 是否存在进行中的游戏进度（用于判断是否提示“继续上次浏览”） */
+    hasProgress: function () {
+      var data = this.load();
+      var stage = Number(data && data['story.stage']) || 0;
+      return stage > 0;
+    },
+
+    /** 清除虚拟存档（当前版本 + 旧版本），不触碰现实文件 */
+    clear: function () {
+      var st = safeStorage();
+      if (!st) return;
+      try { st.removeItem(KEY); } catch (err) {}
+      for (var i = 0; i < LEGACY_KEYS.length; i++) {
+        try { st.removeItem(LEGACY_KEYS[i]); } catch (err2) {}
+      }
+    },
+
+    /** 彻底重置虚拟存档：清除本地存档后重新载入页面。
+     *  重置期间会锁住所有持久化写入，避免 beforeunload / pagehide 中的时钟或状态回写把存档重新写回来。 */
+    resetAll: function () {
+      resetting = true;
+      this.clear();
+      try { window.location.reload(); } catch (err) {}
+    },
+
+    /** 是否正在执行“彻底重置”（重置期间禁止任何存档写入） */
+    isResetting: function () {
+      return resetting;
+    },
+
+    exists: function () {
+      var st = safeStorage();
+      if (!st) return false;
+      try { return !!(st.getItem(KEY) || st.getItem(LEGACY_KEYS[0])); } catch (err) { return false; }
+    }
+  };
+})();
+
 /* js/core.js */
 /* ==========================================================================
    core.js · 命名空间、事件、状态、动作注册表与通用工具
@@ -4379,22 +6057,18 @@ button {
     };
   };
 
-  /* ---------------- 游戏状态（本地持久化） ---------------- */
+  /* ---------------- 游戏状态（本地持久化，由 SaveManager 管理版本） ---------------- */
 
-  var STORAGE_KEY = 'qingteng.shell.v1';
   var store = Object.create(null);
   var stateEmitter = QT.createEmitter();
   var storageOK = true;
 
   try {
-    var raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      var parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-        Object.keys(parsed).forEach(function (key) {
-          store[key] = parsed[key];
-        });
-      }
+    var loaded = QT.Save ? QT.Save.load() : {};
+    if (loaded && typeof loaded === 'object' && !Array.isArray(loaded)) {
+      Object.keys(loaded).forEach(function (key) {
+        store[key] = loaded[key];
+      });
     }
   } catch (err) {
     storageOK = false;
@@ -4402,11 +6076,8 @@ button {
 
   function persist() {
     if (!storageOK) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    } catch (err) {
-      storageOK = false;
-    }
+    if (QT.Save && QT.Save.isResetting && QT.Save.isResetting()) return;
+    if (QT.Save && !QT.Save.save(store)) storageOK = false;
   }
 
   QT.State = {
@@ -4446,7 +6117,7 @@ button {
     },
     reset: function () {
       store = Object.create(null);
-      persist();
+      if (QT.Save) QT.Save.clear();
       stateEmitter.emit('reset', {});
       stateEmitter.emit('change', { key: '*', value: undefined });
     },
@@ -4504,8 +6175,22 @@ button {
   var audioCtx = null;
   var master = null;
   var enabled = QT.State.get('soundOn', true) !== false;
+  var volume = (function () {
+    var v = Number(QT.State.get('soundVolume', 0.7));
+    return isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.7;
+  })();
   var startupPlayed = false;
   var emitter = QT.createEmitter();
+  var ambient = { source: null, gain: null, level: 0 };
+
+  function applyGain() {
+    if (!master || !audioCtx) return;
+    try {
+      master.gain.setTargetAtTime(enabled ? volume : 0, audioCtx.currentTime, 0.035);
+    } catch (err) {
+      master.gain.value = enabled ? volume : 0;
+    }
+  }
 
   function ensureContext() {
     if (audioCtx) {
@@ -4519,7 +6204,7 @@ button {
     try {
       audioCtx = new AC();
       master = audioCtx.createGain();
-      master.gain.value = 0.9;
+      master.gain.value = enabled ? volume : 0;
       master.connect(audioCtx.destination);
     } catch (err) {
       audioCtx = null;
@@ -4547,6 +6232,80 @@ button {
       osc.stop(t0 + duration + 0.04);
     } catch (err) {
       /* 忽略单次合成失败，不影响交互 */
+    }
+  }
+
+  function noiseBurst(delay, duration, vol, cutoff, type) {
+    if (!audioCtx) return;
+    try {
+      var t0 = audioCtx.currentTime + Math.max(0, delay || 0);
+      var length = Math.max(1, Math.floor(audioCtx.sampleRate * duration));
+      var buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+      var data = buffer.getChannelData(0);
+      for (var i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+      var src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      var filter = audioCtx.createBiquadFilter();
+      filter.type = type || 'lowpass';
+      filter.frequency.value = cutoff || 900;
+      var gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.02), t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(master);
+      src.start(t0);
+      src.stop(t0 + duration + 0.03);
+    } catch (err) {}
+  }
+
+  function startAmbient() {
+    if (ambient.source || !audioCtx) return;
+    try {
+      var length = Math.floor(audioCtx.sampleRate * 2);
+      var buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+      var data = buffer.getChannelData(0);
+      // 棕噪声，听感接近窗外很轻的雨声 / 旧机箱风扇
+      var last = 0;
+      for (var i = 0; i < length; i++) {
+        var white = Math.random() * 2 - 1;
+        last = (last + 0.02 * white) / 1.02;
+        data[i] = last * 3.2;
+      }
+      var src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+      var filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 520;
+      var gain = audioCtx.createGain();
+      gain.gain.value = 0;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(master);
+      src.start();
+      ambient.source = src;
+      ambient.gain = gain;
+      setAmbientLevel(ambient.level);
+    } catch (err) {
+      ambient.source = null;
+    }
+  }
+
+  function setAmbientLevel(level) {
+    var next = Math.max(0, Math.min(0.04, Number(level) || 0));
+    ambient.level = next;
+    if (next > 0) {
+      ensureContext();
+      startAmbient();
+    }
+    if (ambient.gain && audioCtx) {
+      try {
+        ambient.gain.gain.setTargetAtTime(next, audioCtx.currentTime, 0.8);
+      } catch (err) {
+        ambient.gain.gain.value = next;
+      }
     }
   }
 
@@ -4581,6 +6340,39 @@ button {
     },
     stop: function () {
       note(280, 0, 0.12, 'sine', 0.028, 170);
+    },
+    /* 老式拨号 / 连接音：几个短促的脉冲，低音量 */
+    dialup: function () {
+      note(350, 0.0, 0.09, 'sine', 0.012);
+      note(440, 0.11, 0.09, 'sine', 0.012);
+      note(520, 0.22, 0.12, 'triangle', 0.01);
+      noiseBurst(0.36, 0.16, 0.012, 1600, 'bandpass');
+      note(392, 0.54, 0.14, 'sine', 0.012);
+      note(494, 0.70, 0.2, 'sine', 0.01);
+    },
+    /* 发现异常内容时的低沉双音 */
+    message: function () {
+      note(392, 0, 0.5, 'sine', 0.02);
+      note(369.99, 0.16, 0.7, 'sine', 0.016);
+      note(233.08, 0.32, 0.9, 'triangle', 0.012);
+    },
+    unlock: function () {
+      note(587.33, 0, 0.16, 'sine', 0.02);
+      note(880, 0.12, 0.3, 'sine', 0.016);
+    },
+    floppy: function () {
+      noiseBurst(0, 0.09, 0.014, 1100, 'bandpass');
+      note(190, 0.04, 0.12, 'square', 0.006, 150);
+    },
+    glitch: function () {
+      noiseBurst(0, 0.14, 0.012, 1800, 'bandpass');
+      note(311.13, 0.02, 0.12, 'triangle', 0.012, 277.18);
+    },
+    disconnect: function () {
+      note(523.25, 0, 0.25, 'sine', 0.026, 392);
+      note(392, 0.2, 0.35, 'sine', 0.022, 293.66);
+      note(261.63, 0.48, 0.7, 'sine', 0.02, 196);
+      noiseBurst(0.1, 0.28, 0.01, 900, 'lowpass');
     }
   };
 
@@ -4595,8 +6387,19 @@ button {
   function setEnabled(value) {
     enabled = !!value;
     QT.State.set('soundOn', enabled);
-    emitter.emit('change', { enabled: enabled });
+    applyGain();
+    emitter.emit('change', { enabled: enabled, volume: volume });
     return enabled;
+  }
+
+  function setVolume(value) {
+    var v = Number(value);
+    if (!isFinite(v)) return volume;
+    volume = Math.min(1, Math.max(0, v));
+    QT.State.set('soundVolume', volume);
+    applyGain();
+    emitter.emit('change', { enabled: enabled, volume: volume });
+    return volume;
   }
 
   QT.Sound = {
@@ -4605,6 +6408,9 @@ button {
       return enabled;
     },
     setEnabled: setEnabled,
+    getVolume: function () { return volume; },
+    setVolume: setVolume,
+    setAmbient: setAmbientLevel,
     toggle: function () {
       var next = setEnabled(!enabled);
       if (next) play('click');
@@ -4634,6 +6440,9 @@ button {
       if (enabled && !startupPlayed) {
         startupPlayed = true;
         play('startup');
+      }
+      if (ensureContext()) {
+        setAmbientLevel(0.012);
       }
     }
     document.addEventListener('pointerdown', onFirstGesture, true);
@@ -4714,7 +6523,7 @@ button {
     layer.className = 'dialog-layer';
 
     var dialog = document.createElement('div');
-    dialog.className = 'xp-dialog' + (opts.wide ? ' is-wide' : '');
+    dialog.className = 'xp-dialog' + (opts.wide ? ' is-wide' : '') + (opts.xwide ? ' is-xwide' : '');
     dialog.setAttribute('role', 'dialog');
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-labelledby', titleId);
@@ -4995,6 +6804,14 @@ button {
 
     emitter.emit('open', { title: opts.title || '来自网页的消息', icon: icon, options: opts });
     playDialogSound(icon);
+
+    if (typeof opts.onMount === 'function') {
+      try {
+        opts.onMount(dialog, { finish: finish, options: opts });
+      } catch (err) {
+        if (window.console && console.error) console.error('[QT] 对话框 onMount 出错', err);
+      }
+    }
 
     // 初始焦点
     window.requestAnimationFrame(function () {
@@ -5470,6 +7287,61 @@ button {
     emitter.emit('change', { type: 'reset', pageId: pageId || '*' });
   }
 
+  /* ---------------- 短暂的画面 / 氛围异常（低强度、可关闭） ---------------- */
+
+  var fxTimer = null;
+
+  function prefersReducedMotion() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    } catch (err) {}
+    return !!(QT.State && QT.State.get('reduceMotion', false));
+  }
+
+  function syncMotionClass() {
+    if (!document.body) return;
+    document.body.classList.toggle('reduce-motion', !!(QT.State && QT.State.get('reduceMotion', false)));
+  }
+
+  function setReduceMotion(value) {
+    var on = !!value;
+    QT.State.set('reduceMotion', on);
+    syncMotionClass();
+    emitter.emit('change', { type: 'reduce-motion', value: on });
+    return on;
+  }
+
+  /**
+   * 播放一次短暂、低强度的氛围效果。
+   * kind: 'flicker'（屏幕轻微变暗后恢复）| 'noise'（极淡的噪点，短促）| 'dim'（短时色调变冷）
+   * 系统开启“减少动态效果”时不播放噪声/闪烁类效果。
+   */
+  function pulse(kind, duration) {
+    var allowed = { flicker: 1, noise: 1, dim: 1, warm: 1 };
+    if (!allowed[kind]) return;
+    if (prefersReducedMotion() && kind !== 'warm') return;
+    var desk = document.getElementById('desktop');
+    if (!desk) return;
+    var cls = 'fx-' + kind;
+    var ms = Math.max(120, Math.min(2400, Number(duration) || 420));
+    desk.classList.remove('fx-flicker', 'fx-noise', 'fx-dim', 'fx-warm');
+    // 强制重排以便连续触发时也能重新播放动画
+    void desk.offsetWidth;
+    desk.classList.add(cls);
+    if (fxTimer) clearTimeout(fxTimer);
+    fxTimer = setTimeout(function () {
+      desk.classList.remove(cls);
+      fxTimer = null;
+    }, ms);
+    emitter.emit('change', { type: 'pulse', kind: kind });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncMotionClass, { once: true });
+  } else {
+    syncMotionClass();
+  }
+
   QT.Effects = {
     applyTo: applyTo,
     normalizeImages: normalizeImages,
@@ -5483,6 +7355,9 @@ button {
     clearPatches: clearPatches,
     contentChange: contentChange,
     reset: reset,
+    pulse: pulse,
+    reduceMotion: prefersReducedMotion,
+    setReduceMotion: setReduceMotion,
     on: function (event, handler) {
       return emitter.on(event, handler);
     },
@@ -5718,6 +7593,475 @@ button {
   };
 })();
 
+/* js/clock.js */
+/* ==========================================================================
+   clock.js · GameClock
+   游戏内唯一时钟：基准 2003-06-18 20:03:00，按现实经过时长推进。
+   单一 setInterval + performance.now() 差值，避免多个计时器冲突；
+   不读取真实系统年月日。支持剧情性的短暂异常（停顿 / 闪现未来时间）。
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var QT = window.QT;
+  if (!QT) return;
+
+  var SECOND = 1000;
+  var BASE_DATE = new Date(2003, 5, 18, 20, 3, 0); // 本地时间 2003-06-18 20:03:00
+  var BASE_MS = BASE_DATE.getTime();
+  var MIDNIGHT_MS = new Date(2003, 5, 19, 0, 0, 0).getTime();
+  var WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+  var emitter = QT.createEmitter();
+  var elapsedMs = 0;
+  var lastPerf = 0;
+  var frozenRemaining = 0;
+  var freezeDisplayUntil = 0;
+  var override = null; // { date: Date, until: perf ms }
+  var lastSavedSecond = -1;
+  var timer = null;
+  var initialized = false;
+  var pinned = false;
+  var hovering = false;
+  var els = {};
+
+  function pad(n, len) {
+    var s = String(Math.max(0, Math.floor(Number(n) || 0)));
+    while (s.length < (len || 2)) s = '0' + s;
+    return s;
+  }
+
+  function dateFromElapsed(ms) {
+    return new Date(BASE_MS + Math.floor(ms || 0));
+  }
+
+  function formatTime(date) {
+    return pad(date.getHours()) + ':' + pad(date.getMinutes());
+  }
+
+  function formatTimeSec(date) {
+    return pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+  }
+
+  function formatDateCN(date) {
+    return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日 ' + WEEKDAYS[date.getDay()];
+  }
+
+  function formatShortDate(date) {
+    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+  }
+
+  function formatStamp(date) {
+    return formatShortDate(date) + ' ' + formatTime(date);
+  }
+
+  /** 距离剧情中的 2003-06-19 00:00 还有多久（毫秒，不会小于 0） */
+  function remainingToMidnight() {
+    return Math.max(0, MIDNIGHT_MS - (BASE_MS + elapsedMs));
+  }
+
+  function formatDuration(ms) {
+    var total = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    return pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+
+  function formatElapsed(ms) {
+    var total = Math.max(0, Math.floor(ms / 1000));
+    var m = Math.floor(total / 60);
+    var s = total % 60;
+    return pad(m) + ':' + pad(s);
+  }
+
+  function activeOverride(now) {
+    if (override && now < override.until) return override.date;
+    if (override && now >= override.until) override = null;
+    return null;
+  }
+
+  function updateDisplay() {
+    var now = performance.now();
+    var realDate = dateFromElapsed(elapsedMs);
+    var peekDate = activeOverride(now);
+    var shown = peekDate || realDate;
+    var anomaly = !!peekDate || now < freezeDisplayUntil;
+
+    if (els.clock) {
+      els.clock.textContent = formatTime(shown);
+      els.clock.title = formatDateCN(shown);
+      els.clock.setAttribute('aria-label', '当前时间 ' + formatTime(shown) + '，' + formatDateCN(shown) + '，点击查看日期');
+      els.clock.classList.toggle('is-anomaly', anomaly);
+    }
+    if (els.pop) {
+      els.pop.innerHTML = '<span class="tray-date-main">' + formatDateCN(shown) + '</span>' +
+        '<span class="tray-date-sub">' + formatTimeSec(shown) + (peekDate ? '（时间似乎不太对劲）' : '') + '</span>';
+    }
+  }
+
+  function tick() {
+    var now = performance.now();
+    var delta = now - lastPerf;
+    lastPerf = now;
+    if (delta < 0) delta = 0;
+    if (delta > 5000) delta = 5000; // 标签页休眠或卡顿后不做大幅跳跃，保持叙事节奏可控
+
+    if (frozenRemaining > 0) {
+      var used = Math.min(delta, frozenRemaining);
+      frozenRemaining -= used;
+      delta -= used;
+    }
+    elapsedMs += delta;
+
+    var sec = Math.floor(elapsedMs / SECOND);
+    if (sec !== lastSavedSecond) {
+      lastSavedSecond = sec;
+      try { QT.State.set('clock.elapsedMs', Math.floor(elapsedMs)); } catch (err) {}
+      emitter.emit('tick', {
+        elapsedMs: elapsedMs,
+        date: dateFromElapsed(elapsedMs),
+        remaining: remainingToMidnight()
+      });
+    }
+    updateDisplay();
+  }
+
+  function startTimer() {
+    if (timer) return;
+    timer = setInterval(tick, 250);
+  }
+
+  function showPop() {
+    if (els.pop) els.pop.hidden = false;
+    if (els.clock) els.clock.setAttribute('aria-expanded', 'true');
+  }
+
+  function hidePop() {
+    if (els.pop) els.pop.hidden = true;
+    if (els.clock) els.clock.setAttribute('aria-expanded', 'false');
+  }
+
+  function syncPop() {
+    if (hovering || pinned) showPop();
+    else hidePop();
+  }
+
+  function bindUI() {
+    els.clock = document.getElementById('tray-clock');
+    els.pop = document.getElementById('tray-date-pop');
+    if (!els.clock) return;
+    els.clock.setAttribute('aria-haspopup', 'true');
+    els.clock.setAttribute('aria-expanded', 'false');
+
+    els.clock.addEventListener('click', function (event) {
+      event.stopPropagation();
+      pinned = !pinned;
+      hovering = false;
+      syncPop();
+      if (QT.Sound) QT.Sound.play('click');
+    });
+    els.clock.addEventListener('pointerenter', function (event) {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      hovering = true;
+      syncPop();
+    });
+    els.clock.addEventListener('pointerleave', function (event) {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      hovering = false;
+      syncPop();
+    });
+    els.clock.addEventListener('focus', function () {
+      if (els.clock.matches && els.clock.matches(':focus-visible')) {
+        hovering = true;
+        syncPop();
+      }
+    });
+    els.clock.addEventListener('blur', function () {
+      hovering = false;
+      syncPop();
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (!pinned) return;
+      if (event.target && event.target.closest && event.target.closest('#tray-clock')) return;
+      pinned = false;
+      syncPop();
+    }, true);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && (pinned || hovering)) {
+        pinned = false;
+        hovering = false;
+        syncPop();
+      }
+    });
+  }
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+    var saved = Number(QT.State.get('clock.elapsedMs', 0));
+    elapsedMs = isFinite(saved) && saved > 0 ? saved : 0;
+    lastPerf = performance.now();
+    lastSavedSecond = Math.floor(elapsedMs / SECOND);
+    bindUI();
+    updateDisplay();
+    startTimer();
+  }
+
+  function reset() {
+    elapsedMs = 0;
+    frozenRemaining = 0;
+    freezeDisplayUntil = 0;
+    override = null;
+    lastPerf = performance.now();
+    lastSavedSecond = 0;
+    try { QT.State.set('clock.elapsedMs', 0); } catch (err) {}
+    updateDisplay();
+    emitter.emit('tick', { elapsedMs: 0, date: dateFromElapsed(0), remaining: remainingToMidnight() });
+  }
+
+  /** 剧情异常：时钟短暂停顿 ms 毫秒（不推进游戏时间） */
+  function freeze(ms) {
+    var duration = Math.max(0, Number(ms) || 0);
+    if (!duration) return;
+    frozenRemaining = Math.max(frozenRemaining, duration);
+    freezeDisplayUntil = Math.max(freezeDisplayUntil, performance.now() + duration);
+    emitter.emit('anomaly', { type: 'freeze', duration: duration });
+  }
+
+  /** 剧情异常：在任务栏短暂显示另一个日期/时间，然后恢复 */
+  function peek(date, ms) {
+    if (!(date instanceof Date) || isNaN(date.getTime())) return;
+    var duration = Math.max(300, Number(ms) || 1600);
+    override = { date: new Date(date.getTime()), until: performance.now() + duration };
+    updateDisplay();
+    emitter.emit('anomaly', { type: 'peek', until: duration });
+  }
+
+  function peekTomorrow(ms) {
+    peek(new Date(2003, 5, 19, 0, 0, 0), ms || 1600);
+  }
+
+  function persistNow() {
+    try { QT.State.set('clock.elapsedMs', Math.floor(elapsedMs)); } catch (err) {}
+  }
+
+  window.addEventListener('pagehide', persistNow);
+  window.addEventListener('beforeunload', persistNow);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') persistNow();
+    else lastPerf = performance.now();
+  });
+
+  QT.Clock = {
+    init: init,
+    reset: reset,
+    freeze: freeze,
+    peek: peek,
+    peekTomorrow: peekTomorrow,
+    now: function () { return dateFromElapsed(elapsedMs); },
+    elapsed: function () { return elapsedMs; },
+    elapsedText: function () { return formatElapsed(elapsedMs); },
+    formatTime: formatTime,
+    formatTimeSec: formatTimeSec,
+    formatDateCN: formatDateCN,
+    formatShortDate: formatShortDate,
+    formatStamp: formatStamp,
+    formatDuration: formatDuration,
+    remainingToMidnight: remainingToMidnight,
+    persistNow: persistNow,
+    on: function (event, handler) { return emitter.on(event, handler); }
+  };
+  QT.GameClock = QT.Clock;
+})();
+
+/* js/vfs.js */
+/* ==========================================================================
+   vfs.js · VirtualFileSystem
+   只在 localStorage 中模拟“我的文档 / 回收站”里的虚拟文件。
+   绝不读写玩家真实电脑上的文件，也不会真正下载或执行任何程序。
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var QT = window.QT;
+  if (!QT) return;
+
+  var emitter = QT.createEmitter();
+  var files = [];
+  var initialized = false;
+
+  function load() {
+    var saved = QT.State.get('vfs.files', null);
+    if (!Array.isArray(saved)) {
+      files = [];
+      return;
+    }
+    files = saved.filter(function (f) {
+      return f && typeof f === 'object' && typeof f.id === 'string' && typeof f.name === 'string';
+    }).map(function (f) {
+      return {
+        id: f.id,
+        name: f.name,
+        type: f.type || 'file',
+        size: f.size || '',
+        date: f.date || '',
+        desc: f.desc || '',
+        folder: f.folder === 'recycle' ? 'recycle' : 'docs',
+        seen: !!f.seen,
+        body: f.body || ''
+      };
+    });
+  }
+
+  function persist() {
+    QT.State.set('vfs.files', files.map(function (f) {
+      return {
+        id: f.id, name: f.name, type: f.type, size: f.size, date: f.date,
+        desc: f.desc, folder: f.folder, seen: f.seen, body: f.body
+      };
+    }));
+  }
+
+  function find(id) {
+    for (var i = 0; i < files.length; i++) {
+      if (files[i].id === id) return files[i];
+    }
+    return null;
+  }
+
+  function syncUI() {
+    var icon = document.querySelector('.desk-icon[data-desk="docs"]');
+    if (!icon) return;
+    var unseen = files.filter(function (f) { return f.folder === 'docs' && !f.seen; }).length;
+    icon.classList.toggle('has-notice', unseen > 0);
+    if (unseen > 0) icon.dataset.notice = String(unseen);
+    else delete icon.dataset.notice;
+  }
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+    load();
+    syncUI();
+  }
+
+  function addFile(def) {
+    if (!def || !def.id || !def.name) return null;
+    var existing = find(def.id);
+    if (existing) {
+      if (existing.folder === 'recycle') {
+        existing.folder = 'docs';
+        existing.seen = false;
+        persist();
+        syncUI();
+      }
+      return existing;
+    }
+    var stamp = QT.Clock ? QT.Clock.formatStamp(QT.Clock.now()) : '2003-06-18 20:05';
+    var file = {
+      id: def.id,
+      name: def.name,
+      type: def.type || 'file',
+      size: def.size || '',
+      date: def.date || stamp,
+      desc: def.desc || '',
+      folder: 'docs',
+      seen: false,
+      body: def.body || ''
+    };
+    files.push(file);
+    persist();
+    syncUI();
+    emitter.emit('change', { type: 'add', file: file });
+    return file;
+  }
+
+  function list(folder) {
+    var target = folder || 'docs';
+    return files.filter(function (f) { return f.folder === target; }).map(function (f) {
+      return Object.assign({}, f);
+    });
+  }
+
+  function hasFiles(folder) {
+    return list(folder || 'docs').length > 0;
+  }
+
+  function markSeen(id) {
+    var file = find(id);
+    if (!file) return;
+    if (!file.seen) {
+      file.seen = true;
+      persist();
+      syncUI();
+    }
+  }
+
+  function moveToRecycle(id) {
+    var file = find(id);
+    if (!file) return false;
+    file.folder = 'recycle';
+    persist();
+    syncUI();
+    emitter.emit('change', { type: 'recycle', file: file });
+    return true;
+  }
+
+  function restore(id) {
+    var file = find(id);
+    if (!file) return false;
+    file.folder = 'docs';
+    file.seen = false;
+    persist();
+    syncUI();
+    emitter.emit('change', { type: 'restore', file: file });
+    return true;
+  }
+
+  /** 打开虚拟文件：标记已读并交给游戏注册的查看器 */
+  function open(id) {
+    var file = find(id);
+    if (!file) return false;
+    markSeen(id);
+    if (typeof QT.VFS.onOpenFile === 'function') {
+      QT.VFS.onOpenFile(Object.assign({}, file));
+      return true;
+    }
+    QT.Dialog.show({
+      title: file.name,
+      icon: 'info',
+      html: '<p><strong>' + QT.escapeHTML(file.name) + '</strong></p><p>' + QT.escapeHTML(file.desc || '这是一个虚拟文件。') + '</p>',
+      buttons: [{ label: '关闭', value: null, primary: true, cancel: true }]
+    });
+    return true;
+  }
+
+  function reset() {
+    files = [];
+    persist();
+    syncUI();
+    emitter.emit('change', { type: 'reset' });
+  }
+
+  QT.VFS = {
+    init: init,
+    addFile: addFile,
+    list: list,
+    hasFiles: hasFiles,
+    has: function (id) { return !!find(id); },
+    get: function (id) { var f = find(id); return f ? Object.assign({}, f) : null; },
+    open: open,
+    markSeen: markSeen,
+    moveToRecycle: moveToRecycle,
+    restore: restore,
+    syncUI: syncUI,
+    reset: reset,
+    onOpenFile: null,
+    onChange: function (handler) { return emitter.on('change', handler); }
+  };
+})();
+
 /* js/pages.js */
 /* ==========================================================================
    pages.js · 页面注册表与“青藤小站”演示内容
@@ -5739,19 +8083,35 @@ button {
 
   var registry = Object.create(null);
   var aliases = Object.create(null);
+  var hostAliases = Object.create(null);
+  var DEFAULT_HOSTS = ['www.qingteng.net'];
+
+  function normalizePathKey(path) {
+    var p = String(path || '/').toLowerCase();
+    if (p.length > 1) p = p.replace(/\/+$/, '');
+    return p || '/';
+  }
 
   function registerPage(id, def) {
     def.id = id;
     registry[id] = def;
+    var hosts = Array.isArray(def.hosts) && def.hosts.length ? def.hosts : DEFAULT_HOSTS;
     (def.paths || []).forEach(function (path) {
-      aliases[path.toLowerCase()] = id;
+      var key = normalizePathKey(path);
+      aliases[key] = id;
+      hosts.forEach(function (host) {
+        var h = String(host).toLowerCase();
+        if (!hostAliases[h]) hostAliases[h] = Object.create(null);
+        hostAliases[h][key] = id;
+      });
     });
     return def;
   }
 
   /**
    * 注册一个新页面（供后续剧情扩展使用）。
-   * def: { title, windowTitle, paths, canonicalPath, type, countView, render(ctx), onMount(ctx), onUnmount(ctx) }
+   * def: { title, windowTitle, paths, canonicalPath, type, countView, hosts?, render(ctx), onMount(ctx), onUnmount(ctx) }
+   * hosts 省略时默认属于 www.qingteng.net；镜像站 / 小城气象站等虚拟站点需显式声明 hosts。
    */
   QT.Pages = {
     register: registerPage,
@@ -5763,13 +8123,20 @@ button {
     },
     /**
      * 根据 router 解析出的地址对象返回页面定义。
-     * 站外主机 -> offline；站内未知路径 -> not-found。
+     * 站外主机 -> offline；站内未知路径 -> not-found / mirror-not-found。
      */
     resolve: function (loc) {
-      if (!loc || !loc.site) return registry.offline;
-      var path = String(loc.pathname || '/').toLowerCase();
-      if (path.length > 1) path = path.replace(/\/+$/, '');
-      if (aliases[path]) return registry[aliases[path]];
+      if (!loc) return registry['not-found'];
+      if (loc.egg) return registry.egg || registry['not-found'];
+      if (!loc.site) return registry.offline;
+      var host = String(loc.host || 'www.qingteng.net').toLowerCase();
+      var path = normalizePathKey(loc.pathname || '/');
+      var table = hostAliases[host];
+      if (!table && host === 'qingteng.net') table = hostAliases['www.qingteng.net'];
+      var id = table ? table[path] : null;
+      if (id && registry[id]) return registry[id];
+      if (host === 'mirror.qingteng.net') return registry['mirror-not-found'] || registry['not-found'];
+      if (host === 'weather.town.example') return registry['wx-not-found'] || registry['not-found'];
       return registry['not-found'];
     }
   };
@@ -5844,15 +8211,17 @@ button {
         esc(options.crumb || options.heading) + '</div></div>';
     }
     var intro = options.intro ? '<p class="page-intro">' + options.intro + '</p>' : '';
+    var header = options.header !== undefined ? options.header : headerHTML(options.activeId || '');
+    var footer = options.footer !== undefined ? options.footer : footerHTML();
     return '' +
-      '<div class="site">' +
-        headerHTML(options.activeId || '') +
+      '<div class="site' + (options.siteClass ? ' ' + options.siteClass : '') + '">' +
+        header +
         heading +
         '<div class="site-body">' +
           '<div class="site-main">' + intro + options.main + '</div>' +
           '<aside class="site-side" aria-label="侧栏">' + options.side + '</aside>' +
         '</div>' +
-        footerHTML() +
+        footer +
       '</div>';
   }
 
@@ -5900,13 +8269,19 @@ button {
 
   function counterBox() {
     var count = Number(QT.State.get('counter', 13379)) || 0;
+    var anomaly = false;
+    if (QT.GameState && QT.GameState.stageName() === 'MESSAGE' && QT.GameState.flag('msgRead') && !QT.GameState.flag('diaryChangedSeen')) {
+      count = Math.max(0, count - 1);
+      anomaly = true;
+    }
     var digits = QT.util.padNumber(count, 7);
     var cells = digits.split('').map(function (d) { return '<span>' + d + '</span>'; }).join('');
     return box('访问统计',
-      '<div class="counter-wrap">' +
+      '<div class="counter-wrap' + (anomaly ? ' is-anomalous' : '') + '">' +
         '<p class="counter-label">您是本站第</p>' +
-        '<div class="counter" role="img" aria-label="访问计数 ' + digits + '">' + cells + '</div>' +
+        '<div class="counter' + (anomaly ? ' is-unsettled' : '') + '" role="img" aria-label="访问计数 ' + digits + '">' + cells + '</div>' +
         '<p class="counter-caption">位访客 · 自 2001 年 4 月 3 日起</p>' +
+        (anomaly ? '<p class="counter-echo">今日有 1 位访客的时间是 2003-06-19</p>' : '') +
       '</div>'
     );
   }
@@ -6013,8 +8388,20 @@ button {
      首页
      ====================================================================== */
 
-  function renderHome() {
-    var main = '' +
+  function renderHome(ctx) {
+    if (QT.Game && QT.Game.isEnded && QT.Game.isEnded()) {
+      return QT.Game.renderDisconnectedPage(ctx);
+    }
+    var endingBanner = '';
+    if (QT.Game && QT.Game.isEndingHome && QT.Game.isEndingHome()) {
+      endingBanner = '' +
+        '<div class="notice notice-final" role="status">' +
+          '<div class="notice-hd">【站点公告】</div>' +
+          '<p>各位朋友：谢谢你们两年来的陪伴。本站将于今晚 0 时停止更新，留言本也会一并关闭。</p>' +
+          '<p class="notice-sign">—— 阿藤　2003.06.18</p>' +
+        '</div>';
+    }
+    var main = endingBanner + '' +
       '<div class="welcome">' +
         '<div class="welcome-title">欢迎来到青藤小站！</div>' +
         '<p>这里是阿藤的个人小站，建于 2001 年 4 月。平时放一些随笔、喜欢的软件和朋友们的话。没有什么大道理，只希望进来的你能坐一会儿，喝杯茶再走。</p>' +
@@ -6095,15 +8482,29 @@ button {
     }
   ];
 
+  function diaryExtraHTML() {
+    if (!QT.GameState || !QT.GameState.flag('msgRead')) return '';
+    if (!QT.GameState.isAtLeast('MESSAGE')) return '';
+    return '' +
+      '<div class="article-extra" id="diary-extra">' +
+        '<div class="article-extra-tag">补记（2003-06-18 傍晚）</div>' +
+        '<p>整理书桌的时候，我发现窗台上的搪瓷杯不知什么时候倒向了左边，杯里的茶渍顺着桌沿流下来，在台历的六月十八日那一格上洇开了一小片。我明明记得自己把它放在了右边。</p>' +
+        '<p>更奇怪的是，压在两份旧稿纸下面的草稿纸背面，多了一行不像是我写的字：<strong>“用 Archive 0.9 备份一下，你会看到明天的版本。”</strong>我从来没有下载过什么叫 Archive 0.9 的东西。</p>' +
+      '</div>';
+  }
+
   function renderDiary() {
+    var showExtra = diaryExtraHTML();
     var articles = DIARY_ARTICLES.map(function (article) {
       var paragraphs = article.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+      var extra = article.id === '0615' ? showExtra : '';
       var commentsText = article.comments > 0 ? '评论(' + article.comments + ')' : '评论(0)';
       return '' +
         '<article class="article" id="post-' + article.id + '">' +
           '<h2 class="article-hd">' + esc(article.title) + '</h2>' +
           '<div class="article-meta">' + esc(article.meta) + '</div>' +
           paragraphs +
+          extra +
           '<p class="article-sign">—— 阿藤，记于灯下</p>' +
           '<div class="article-foot">' +
             '<a href="#" data-action="article-comment" data-article="' + esc(article.title) + '">' + commentsText + '</a>' +
@@ -6138,7 +8539,22 @@ button {
   ];
 
   function renderDownloads() {
-    var rows = SOFTWARE.map(function (item) {
+    var archiveRow = '';
+    if (QT.GameState && QT.GameState.isAtLeast('ARCHIVE') && QT.GameState.stageName() !== 'COMPLETE') {
+      var downloaded = !!QT.GameState.flag('archiveDownloaded');
+      archiveRow = '' +
+        '<tr class="soft-row-unknown">' +
+          '<td><span class="soft-name"><svg aria-hidden="true"><use href="#i-floppy"/></svg>网页备份工具 Archive 0.9<span class="soft-tag">来源未知</span></span></td>' +
+          '<td class="num">0.9</td>' +
+          '<td class="num">64 KB</td>' +
+          '<td class="num">2003-06-19</td>' +
+          '<td>' + (downloaded
+            ? '<span class="dl-done">已保存到我的文档</span>'
+            : '<a href="#" class="dl-link" data-action="archive-download"><svg aria-hidden="true"><use href="#i-floppy"/></svg>下载</a>') +
+          '</td>' +
+        '</tr>';
+    }
+    var rows = archiveRow + SOFTWARE.map(function (item) {
       return '' +
         '<tr>' +
           '<td><span class="soft-name"><svg aria-hidden="true"><use href="#i-floppy"/></svg>' + esc(item.name) + '</span></td>' +
@@ -6149,6 +8565,11 @@ button {
         '</tr>';
     }).join('');
 
+    var archiveNote = '';
+    if (archiveRow) {
+      archiveNote = '<p class="dl-archive-note">注：列表最上方多出了一项不是站长上传的软件，更新日期写的是明天。</p>';
+    }
+
     var table = '' +
       '<div class="table-scroll">' +
         '<table class="soft-table">' +
@@ -6156,6 +8577,7 @@ button {
           '<tbody>' + rows + '</tbody>' +
         '</table>' +
       '</div>' +
+      archiveNote +
       '<p class="dl-note">说明：以上软件均为站长从网上搜集或自己编写的小工具，仅供学习交流。如果链接打不开，多半是线路繁忙，请稍后再试；也可以到' + navLink('/guestbook.html', '留言本') + '告诉我。</p>';
 
     var side = sideDownloadBox() + sideLinksBox() + counterBox();
@@ -6189,13 +8611,54 @@ button {
     });
   }
 
+  var TOMORROW_MESSAGE = {
+    name: '（没有署名）',
+    time: '2003-06-19 20:03',
+    preview: '明天的这个时候，阿藤不在了。你会回来刷新这页。',
+    body: '明天的这个时候，阿藤不在了。你会回来刷新这页。\n\n窗台上的搪瓷杯会倒向左边，茶渍会漫过台历上六月十八日这一格。'
+  };
+
+  function tomorrowEntryHTML() {
+    var opened = !!(QT.GameState && QT.GameState.flag('msgRead'));
+    if (!opened) {
+      return '' +
+        '<li class="gb-entry is-tomorrow" id="gb-tomorrow">' +
+          '<div class="gb-entry-hd">' +
+            '<span class="gb-name">' + esc(TOMORROW_MESSAGE.name) + '<span class="gb-badge gb-badge-future">来自明天</span></span>' +
+            '<span class="gb-time">' + esc(TOMORROW_MESSAGE.time) + '</span>' +
+          '</div>' +
+          '<p class="gb-text">' + esc(TOMORROW_MESSAGE.preview) + '</p>' +
+          '<div class="gb-tomorrow-foot">' +
+            '<span class="gb-tomorrow-note">这条留言的日期比今天晚了一天。</span>' +
+            '<button type="button" class="gb-open-btn" data-action="open-tomorrow">展开这条留言</button>' +
+          '</div>' +
+        '</li>';
+    }
+    return '' +
+      '<li class="gb-entry is-tomorrow is-open" id="gb-tomorrow">' +
+        '<div class="gb-entry-hd">' +
+          '<span class="gb-name">' + esc(TOMORROW_MESSAGE.name) + '<span class="gb-badge gb-badge-future">来自明天</span></span>' +
+          '<span class="gb-time">' + esc(TOMORROW_MESSAGE.time) + '</span>' +
+        '</div>' +
+        '<p class="gb-text">' + esc(TOMORROW_MESSAGE.body) + '</p>' +
+        '<div class="gb-tomorrow-foot">' +
+          '<span class="gb-tomorrow-note">留言时间晚于今天。也许只是系统日期写错了——先回首页看看，或者刷新一下随笔。</span>' +
+        '</div>' +
+      '</li>';
+  }
+
   function renderGuestEntries() {
     var local = getLocalGuestMessages();
     var all = local.map(function (item) {
       return { name: item.name, time: item.time || '2003-06-18 20:04', text: item.text, local: true };
     }).concat(DEFAULT_GUEST_MESSAGES);
 
-    return all.map(function (item) {
+    var tomorrow = '';
+    if (QT.GameState && QT.GameState.isAtLeast('MESSAGE')) {
+      tomorrow = tomorrowEntryHTML();
+    }
+
+    return tomorrow + all.map(function (item) {
       return '' +
         '<li class="gb-entry">' +
           '<div class="gb-entry-hd">' +
@@ -6595,12 +9058,31 @@ button {
     if (QT.Router) QT.Router.back();
   });
 
-  /* 供后续剧情模块 / 控制台使用的只读数据 */
+  /* 供后续剧情模块 / 控制台使用的只读数据与模板工具 */
   QT.Site = {
     origin: SITE_ORIGIN,
     navItems: NAV_ITEMS.slice(),
     defaultGuestMessages: DEFAULT_GUEST_MESSAGES.slice(),
     pollOptions: POLL_OPTIONS.slice()
+  };
+
+  QT.SiteKit = {
+    origin: SITE_ORIGIN,
+    siteUrl: siteUrl,
+    navLink: navLink,
+    headerHTML: headerHTML,
+    footerHTML: footerHTML,
+    sitePage: sitePage,
+    box: box,
+    retroImg: retroImg,
+    noticeHTML: noticeHTML,
+    sideLinksBox: sideLinksBox,
+    counterBox: counterBox,
+    sideCatsBox: sideCatsBox,
+    sideGuestbookBox: sideGuestbookBox,
+    sideDownloadBox: sideDownloadBox,
+    escapeHTML: esc,
+    tomorrowMessage: TOMORROW_MESSAGE
   };
 })();
 
@@ -6616,7 +9098,15 @@ button {
   if (!QT) return;
 
   var SITE_CANONICAL = 'http://www.qingteng.net';
-  var SITE_HOSTS = { 'qingteng.net': 1, 'www.qingteng.net': 1 };
+  var SITE_HOSTS = {
+    'qingteng.net': 'www.qingteng.net',
+    'www.qingteng.net': 'www.qingteng.net',
+    'mirror.qingteng.net': 'mirror.qingteng.net',
+    'weather.town.example': 'weather.town.example',
+    'www.weather.town.example': 'weather.town.example'
+  };
+  var EGG_HOSTS = { 'roxymigurdia.xyz': 1, 'www.roxymigurdia.xyz': 1 };
+  var EGG_CANONICAL = 'http://roxymigurdia.xyz/';
   var emitter = QT.createEmitter();
 
   var els = {};
@@ -6644,14 +9134,35 @@ button {
      地址规范化
      ====================================================================== */
 
-  function isSiteHost(host) {
-    return SITE_HOSTS[String(host || '').toLowerCase()] === 1;
+  function canonicalSiteHost(host) {
+    return SITE_HOSTS[String(host || '').toLowerCase()] || null;
+  }
+
+  function isEggHost(host) {
+    return EGG_HOSTS[String(host || '').toLowerCase()] === 1;
   }
 
   function canonicalFromURL(u) {
-    var host = u.hostname.toLowerCase();
+    var rawHost = u.hostname.toLowerCase();
 
-    if (isSiteHost(host)) {
+    // 隐藏彩蛋：输入本游戏当前真实域名时，留在游戏内部，不跳转外部也不递归加载
+    if (isEggHost(rawHost)) {
+      var eggLoc = {
+        url: EGG_CANONICAL,
+        host: 'roxymigurdia.xyz',
+        pathname: '/',
+        search: '',
+        hash: '',
+        site: true,
+        egg: true,
+        page: null
+      };
+      eggLoc.page = QT.Pages.resolve(eggLoc);
+      return eggLoc;
+    }
+
+    var host = canonicalSiteHost(rawHost);
+    if (host) {
       var path = u.pathname || '/';
       try { path = decodeURI(path); } catch (err) {}
       path = path.replace(/\/{2,}/g, '/');
@@ -6661,28 +9172,30 @@ button {
 
       var siteLoc = {
         url: '',
-        host: 'www.qingteng.net',
+        host: host,
         pathname: lower,
         search: '',
         hash: '',
         site: true,
+        egg: false,
         page: null
       };
       var page = QT.Pages.resolve(siteLoc);
       siteLoc.page = page;
       siteLoc.pathname = page && page.canonicalPath ? page.canonicalPath : lower;
-      siteLoc.url = SITE_CANONICAL + siteLoc.pathname;
+      siteLoc.url = 'http://' + host + siteLoc.pathname;
       return siteLoc;
     }
 
-    var externalUrl = u.protocol + '//' + host + (u.port ? ':' + u.port : '') + (u.pathname || '/') + (u.search || '') + (u.hash || '');
+    var externalUrl = u.protocol + '//' + rawHost + (u.port ? ':' + u.port : '') + (u.pathname || '/') + (u.search || '') + (u.hash || '');
     var extLoc = {
       url: externalUrl,
-      host: host,
+      host: rawHost,
       pathname: u.pathname || '/',
       search: u.search || '',
       hash: u.hash || '',
       site: false,
+      egg: false,
       page: null
     };
     extLoc.page = QT.Pages.resolve(extLoc);
@@ -6788,17 +9301,34 @@ button {
     if (els.window) els.window.classList.toggle('is-loading', loading);
   }
 
-  function loadingScreenHTML(url) {
+  function loadingScreenHTML(url, loc) {
+    var hint = '正在连接到青藤小站，请稍候……';
+    if (loc && loc.egg) hint = '这个地址本不该出现在 2003 年。';
+    else if (loc && loc.host === 'mirror.qingteng.net') hint = '正在连接镜像副本，请稍候……';
+    else if (loc && loc.host === 'weather.town.example') hint = '正在连接到小城气象站，请稍候……';
+    else if (loc && !loc.site) hint = '正在查找站点，请稍候……';
+    if (QT.Game && typeof QT.Game.loadingHint === 'function') {
+      try {
+        var custom = QT.Game.loadingHint(loc);
+        if (custom) hint = custom;
+      } catch (err) {}
+    }
     return '' +
       '<div class="load-screen">' +
         '<div class="load-screen-logo"><svg aria-hidden="true"><use href="#i-browser-big"/></svg></div>' +
         '<div class="load-screen-title">正在打开网页</div>' +
         '<div class="load-screen-url">' + QT.escapeHTML(url) + '</div>' +
-        '<div class="load-screen-hint">正在连接到青藤小站，请稍候……</div>' +
+        '<div class="load-screen-hint">' + QT.escapeHTML(hint) + '</div>' +
       '</div>';
   }
 
   function statusForProgress(progress, loc, mode) {
+    if (QT.Game && typeof QT.Game.statusForProgress === 'function') {
+      try {
+        var custom = QT.Game.statusForProgress(progress, loc, mode);
+        if (custom) return custom;
+      } catch (err) {}
+    }
     if (mode === 'refresh' && progress < 35) return '正在刷新网页...';
     if (progress < 22) return '正在查找站点 ' + loc.host + '...';
     if (progress < 48) return '正在连接 ' + loc.host + '...';
@@ -7011,7 +9541,7 @@ button {
 
     if (pending.mode === 'initial' && !current && els.content) {
       if (current) saveCurrentScroll();
-      els.content.innerHTML = loadingScreenHTML(loc.url);
+      els.content.innerHTML = loadingScreenHTML(loc.url, loc);
     } else if (current) {
       saveCurrentScroll();
     }
@@ -7290,9 +9820,29 @@ button {
      事件绑定（页面内容内的链接、表单、状态栏提示）
      ====================================================================== */
 
+  /**
+   * 把 data-nav 的值解析成完整地址：
+   *  - 绝对地址原样返回；
+   *  - 以 / 开头的相对路径相对于“当前页面的站点主机”解析，
+   *    这样镜像站 / 小城气象站里的站内链接不会跳回 www.qingteng.net。
+   */
+  function navTargetUrl(nav) {
+    var value = String(nav || '');
+    if (/^https?:\/\//i.test(value)) return value;
+    var baseHost = SITE_CANONICAL;
+    if (current && current.loc && current.loc.site && current.loc.host && !current.loc.egg) {
+      baseHost = 'http://' + current.loc.host;
+    }
+    try {
+      return new URL(value, baseHost + '/').href;
+    } catch (err) {
+      return SITE_CANONICAL + '/' + value.replace(/^\/+/, '');
+    }
+  }
+
   function resolveLinkUrl(anchor) {
     if (!anchor) return '完成';
-    if (anchor.dataset.nav) return new URL(anchor.dataset.nav, SITE_CANONICAL + '/').href;
+    if (anchor.dataset.nav) return navTargetUrl(anchor.dataset.nav);
     if (anchor.dataset.external) return anchor.href;
     var href = anchor.getAttribute('href') || '';
     if (/^https?:\/\//i.test(href)) return href;
@@ -7322,7 +9872,7 @@ button {
       if (navEl && root.contains(navEl)) {
         event.preventDefault();
         if (QT.Sound) QT.Sound.play('navigate');
-        navigate(navEl.dataset.nav);
+        navigate(navTargetUrl(navEl.dataset.nav));
         return;
       }
 
@@ -7754,17 +10304,37 @@ button {
     });
   }
 
+  function historyItems() {
+    if (QT.Game && typeof QT.Game.historyEntries === 'function') {
+      try { return QT.Game.historyEntries(); } catch (err) {}
+    }
+    return QT.Router.history().slice().reverse().map(function (item) {
+      return {
+        title: item.title,
+        url: item.url,
+        time: '',
+        isCurrent: item.isCurrent,
+        future: false
+      };
+    });
+  }
+
   function openHistoryDialog() {
-    var items = QT.Router.history().slice().reverse();
+    if (QT.Game && typeof QT.Game.onHistoryOpened === 'function') {
+      try { QT.Game.onHistoryOpened(); } catch (err) {}
+    }
+    var items = historyItems();
     var html = '<p>最近访问过的网页：</p>';
     if (!items.length) {
       html += '<p class="dlg-list-empty">今天还没有访问过网页。</p>';
     } else {
       html += '<ul class="dlg-list">';
-      items.slice(0, 12).forEach(function (item) {
-        html += '<li><button type="button" class="dlg-list-item' + (item.isCurrent ? ' is-current' : '') + '" data-value="' + esc(item.url) + '">' +
-          '<span>' + esc(item.title) + (item.isCurrent ? '（当前）' : '') + '</span>' +
-          '<small>' + esc(item.url) + '</small></button></li>';
+      items.slice(0, 18).forEach(function (item) {
+        var meta = (item.time ? item.time + '　' : '') + item.url;
+        html += '<li><button type="button" class="dlg-list-item' + (item.isCurrent ? ' is-current' : '') + (item.future ? ' is-future' : '') + '" data-value="' + esc(item.url) + '">' +
+          '<span>' + esc(item.title) + (item.isCurrent ? '（当前）' : '') +
+          (item.future ? '<span class="dlg-future-tag">明天</span>' : '') + '</span>' +
+          '<small>' + esc(meta) + '</small></button></li>';
       });
       html += '</ul>';
     }
@@ -7830,15 +10400,20 @@ button {
 
     if (name === 'tools') {
       return [
-        { label: '检查更新(U)...', action: checkUpdates },
+        { label: '查看当前提示(P)', action: function () { if (QT.Game && QT.Game.showHint) QT.Game.showHint(); } },
         { sep: true },
-        { label: 'Internet 选项(O)...', action: openInternetOptions }
+        { label: '检查更新(U)...', action: checkUpdates },
+        { label: 'Internet 选项(O)...', action: openInternetOptions },
+        { sep: true },
+        { label: '重新开始游戏(R)...', action: confirmRestartGame }
       ];
     }
 
     if (name === 'help') {
+      var completed = QT.GameState && QT.GameState.stageName() === 'COMPLETE';
       return [
         { label: '关于蓝帆浏览器(A)', action: openAboutBrowser },
+        { label: '章节回顾(C)', disabled: !completed, action: function () { if (QT.Game && QT.Game.openRecap) QT.Game.openRecap(); } },
         { sep: true },
         { label: '关于青藤小站', action: function () { QT.Router.navigate('/about.html'); } }
       ];
@@ -8020,6 +10595,101 @@ button {
     });
   }
 
+  function openControlPanel() {
+    var soundOn = QT.Sound ? QT.Sound.isEnabled() : true;
+    var volume = QT.Sound && QT.Sound.getVolume ? QT.Sound.getVolume() : 0.7;
+    var reduceMotion = QT.State.get('reduceMotion', false) === true;
+    var clockText = QT.Clock ? QT.Clock.formatDateCN(QT.Clock.now()) + '　' + QT.Clock.formatTimeSec(QT.Clock.now()) : '2003年6月18日 星期三　20:03';
+    var stageText = QT.GameState ? QT.GameState.stageLabel() : '第一章';
+    var html = '<table class="dlg-kv">' +
+        '<tr><th>显示</th><td>青藤绿 · 1024 × 768 · 32 位色</td></tr>' +
+        '<tr><th>日期和时间</th><td id="ctl-clock-text">' + esc(clockText) + '</td></tr>' +
+        '<tr><th>Internet 选项</th><td>主页：' + esc(String(QT.State.get('homeUrl', SITE_ORIGIN + '/'))) + '</td></tr>' +
+        '<tr><th>用户账户</th><td>青藤游客（受限账户）</td></tr>' +
+        '<tr><th>当前进度</th><td>' + esc(stageText) + '</td></tr>' +
+      '</table>' +
+      '<div class="ctl-group">' +
+        '<label class="ctl-row"><input type="checkbox" id="ctl-sound"' + (soundOn ? ' checked' : '') + '> <span>系统声音</span></label>' +
+        '<label class="ctl-row"><span class="ctl-label">音量</span><input type="range" id="ctl-volume" min="0" max="100" step="5" value="' + Math.round(volume * 100) + '" aria-label="系统音量"><span class="ctl-value" id="ctl-volume-val">' + Math.round(volume * 100) + '%</span></label>' +
+        '<label class="ctl-row"><input type="checkbox" id="ctl-motion"' + (reduceMotion ? ' checked' : '') + '> <span>减少动态效果（关闭短暂闪烁与噪点）</span></label>' +
+      '</div>' +
+      '<div class="ctl-actions">' +
+        '<button type="button" class="retro-btn" id="ctl-restart">重新开始游戏…</button>' +
+        '<span class="ctl-tip">会清除当前章节进度、线索与虚拟文件。</span>' +
+      '</div>';
+
+    var offClock = null;
+    QT.Dialog.show({
+      title: '控制面板',
+      icon: 'none',
+      wide: true,
+      html: html,
+      note: '这些设置只保存在这台“虚拟电脑”的本地存档里。',
+      buttons: [{ label: '确定', value: true, primary: true, cancel: true }],
+      onMount: function (dialog) {
+        var soundBox = dialog.querySelector('#ctl-sound');
+        var vol = dialog.querySelector('#ctl-volume');
+        var volVal = dialog.querySelector('#ctl-volume-val');
+        var motionBox = dialog.querySelector('#ctl-motion');
+        var restartBtn = dialog.querySelector('#ctl-restart');
+        var clockEl = dialog.querySelector('#ctl-clock-text');
+
+        if (soundBox && QT.Sound) {
+          soundBox.addEventListener('change', function () {
+            QT.Sound.setEnabled(soundBox.checked);
+            if (soundBox.checked) QT.Sound.play('click');
+          });
+        }
+        if (vol && QT.Sound) {
+          vol.addEventListener('input', function () {
+            var next = QT.Sound.setVolume(Number(vol.value) / 100);
+            if (volVal) volVal.textContent = Math.round(next * 100) + '%';
+          });
+        }
+        if (motionBox && QT.Effects) {
+          motionBox.addEventListener('change', function () {
+            QT.Effects.setReduceMotion(motionBox.checked);
+          });
+        }
+        if (restartBtn) {
+          restartBtn.addEventListener('click', function () {
+            // 控制面板本身是一个模态对话框；确认框需要先关闭它才能立刻显示出来，
+            // 否则会被对话框队列排到控制面板关闭之后才弹出。
+            var closeBtn = dialog.querySelector('.dlg-btn.is-primary') || dialog.querySelector('.dlg-close');
+            if (closeBtn) closeBtn.click();
+            QT.Dialog.confirm('确定要重新开始游戏吗？\n\n当前章节进度、线索、虚拟文件和访问记录都会被清除，游戏内时间也会回到 2003 年 6 月 18 日 20:03。', {
+              title: '重新开始游戏',
+              icon: 'warning',
+              yesLabel: '重新开始',
+              noLabel: '取消'
+            }).then(function (yes) {
+              if (yes && QT.Game && QT.Game.restart) QT.Game.restart();
+            });
+          });
+        }
+        if (QT.Clock && clockEl) {
+          offClock = QT.Clock.on('tick', function (payload) {
+            if (!document.contains(clockEl)) return;
+            clockEl.textContent = QT.Clock.formatDateCN(payload.date) + '　' + QT.Clock.formatTimeSec(payload.date);
+          });
+        }
+      }
+    }).then(function () {
+      if (offClock) offClock();
+    });
+  }
+
+  function confirmRestartGame() {
+    QT.Dialog.confirm('确定要重新开始游戏吗？\n\n当前章节进度、线索、虚拟文件和访问记录都会被清除，游戏内时间也会回到 2003 年 6 月 18 日 20:03。', {
+      title: '重新开始游戏',
+      icon: 'warning',
+      yesLabel: '重新开始',
+      noLabel: '取消'
+    }).then(function (yes) {
+      if (yes && QT.Game && QT.Game.restart) QT.Game.restart();
+    });
+  }
+
   function showDesktopDialog(kind) {
     if (kind === 'computer') {
       QT.Dialog.show({
@@ -8038,30 +10708,63 @@ button {
       return;
     }
     if (kind === 'docs') {
-      QT.Dialog.show({
-        title: '我的文档',
-        icon: 'none',
-        wide: true,
-        html: dialogHeading('i-folder', '我的文档', '4 个文件夹，128 个文件') +
-          '<table class="dlg-kv">' +
+      var vfsDocs = QT.VFS ? QT.VFS.list('docs') : [];
+      var docsHTML = dialogHeading('i-folder', '我的文档', '4 个文件夹，' + (128 + vfsDocs.length) + ' 个文件');
+      if (vfsDocs.length) {
+        docsHTML += '<p class="dlg-subhead"><strong>刚刚保存的文件</strong></p><ul class="dlg-list">';
+        vfsDocs.forEach(function (file) {
+          docsHTML += '<li><button type="button" class="dlg-list-item" data-value="vfs:' + esc(file.id) + '">' +
+            '<span>' + esc(file.name) + '</span>' +
+            '<small>' + esc(file.date) + ' · ' + esc(file.size || '') + ' · 虚拟文件</small></button></li>';
+        });
+        docsHTML += '</ul>';
+      }
+      docsHTML += '<table class="dlg-kv">' +
             '<tr><th>青藤小站 2003 备份</th><td>2003-06-17 21:10</td></tr>' +
             '<tr><th>随笔草稿（未完成）</th><td>2003-06-14 22:36</td></tr>' +
             '<tr><th>旧照片扫描件</th><td>2003-05-03 16:20</td></tr>' +
             '<tr><th>下载的软件</th><td>2003-06-08 19:45</td></tr>' +
-          '</table>',
+          '</table>';
+      QT.Dialog.show({
+        title: '我的文档',
+        icon: 'none',
+        wide: true,
+        html: docsHTML,
+        note: vfsDocs.length ? '单击上面的文件即可打开。这些文件只存在于虚拟系统中，不会读写你的真实电脑。' : '这些文件只存在于虚拟系统中，不会读写你的真实电脑。',
         buttons: [{ label: '确定', value: true, primary: true, cancel: true }]
+      }).then(function (value) {
+        if (typeof value === 'string' && value.indexOf('vfs:') === 0 && QT.VFS) {
+          QT.VFS.open(value.slice(4));
+        }
       });
       return;
     }
     if (kind === 'recycle') {
+      var recycled = QT.VFS ? QT.VFS.list('recycle') : [];
+      var recycleHTML = dialogHeading('i-recycle', '回收站', recycled.length + ' 个对象');
+      if (recycled.length) {
+        recycleHTML += '<ul class="dlg-list">';
+        recycled.forEach(function (file) {
+          recycleHTML += '<li><button type="button" class="dlg-list-item" data-value="vfs-restore:' + esc(file.id) + '">' +
+            '<span>' + esc(file.name) + '</span>' +
+            '<small>' + esc(file.date) + ' · 单击还原到“我的文档”</small></button></li>';
+        });
+        recycleHTML += '</ul>';
+      } else {
+        recycleHTML += '<p style="margin-top:10px">回收站是空的。</p>';
+      }
       QT.Dialog.show({
         title: '回收站',
         icon: 'none',
         wide: true,
-        html: dialogHeading('i-recycle', '回收站', '0 个对象') +
-          '<p style="margin-top:10px">回收站是空的。</p>',
-        note: '被删除的文件会先放在这里，确认不需要后才会真正清理。',
+        html: recycleHTML,
+        note: '被删除的虚拟文件会先放在这里，确认不需要后才会真正清理。',
         buttons: [{ label: '确定', value: true, primary: true, cancel: true }]
+      }).then(function (value) {
+        if (typeof value === 'string' && value.indexOf('vfs-restore:') === 0 && QT.VFS) {
+          var restored = QT.VFS.restore(value.slice(12));
+          if (restored && QT.Game && QT.Game.toast) QT.Game.toast('已还原到“我的文档”。');
+        }
       });
       return;
     }
@@ -8070,26 +10773,13 @@ button {
         title: '帮助和支持',
         icon: 'info',
         wide: true,
-        text: '欢迎使用青藤小站。\n\n· 在地址栏输入 www.qingteng.net 或站内页面名称，就可以浏览站内页面。\n· 点击工具栏的“后退 / 前进”翻阅访问过的页面，按 F5 可以刷新。\n· 站外链接不会真正连接，只会显示“无法显示网页”，请放心点击。\n· 任务栏右下角的小喇叭可以打开或关闭系统声音。',
+        text: '欢迎使用青藤小站。\n\n· 在地址栏输入 www.qingteng.net 或站内页面名称，就可以浏览站内页面。\n· 点击工具栏的“后退 / 前进”翻阅访问过的页面，按 F5 可以刷新。\n· 站外链接不会真正连接，只会显示“无法显示网页”，请放心点击。\n· 任务栏右下角的时间会随着游戏进行；把鼠标停在时间上（手机端点一下）可以看完整日期。\n· 小喇叭按钮可以静音；开始菜单 → 控制面板里可以调节音量、开启“减少动态效果”或重新开始游戏。\n· 遇到卡住的地方，可以点窗口右下角的“提示”按钮，或者等待片刻，状态栏会出现下一步的线索。',
         buttons: [{ label: '确定', value: true, primary: true, cancel: true }]
       });
       return;
     }
     if (kind === 'options') {
-      var soundText = QT.Sound && QT.Sound.isEnabled() ? '开' : '关';
-      QT.Dialog.show({
-        title: '控制面板',
-        icon: 'none',
-        wide: true,
-        html: '<table class="dlg-kv">' +
-          '<tr><th>显示</th><td>青藤绿 · 1024 × 768 · 32 位色</td></tr>' +
-          '<tr><th>声音</th><td>系统声音：' + soundText + '</td></tr>' +
-          '<tr><th>日期和时间</th><td>2003 年 6 月 18 日　20:03</td></tr>' +
-          '<tr><th>Internet 选项</th><td>主页：' + esc(String(QT.State.get('homeUrl', SITE_ORIGIN + '/'))) + '</td></tr>' +
-          '<tr><th>用户账户</th><td>青藤游客（受限账户）</td></tr>' +
-        '</table>',
-        buttons: [{ label: '确定', value: true, primary: true, cancel: true }]
-      });
+      openControlPanel();
       return;
     }
     if (kind === 'run') {
@@ -8529,10 +11219,1910 @@ button {
   };
 })();
 
+/* js/game.js */
+/* ==========================================================================
+   game.js · GameState / StoryEngine / 剧情页面 / 最终验证 / 结局与提示
+   线性心理恐怖解谜流程：
+   NORMAL → MESSAGE → ARCHIVE → HISTORY → MIRROR → FINALE → COMPLETE
+   所有内容均为游戏内虚构信息，不读取真实个人资料，不发起外部请求。
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var QT = window.QT;
+  if (!QT) return;
+
+  var K = QT.SiteKit;
+  var esc = QT.escapeHTML;
+  var SITE = 'http://www.qingteng.net';
+  var MIRROR = 'http://mirror.qingteng.net';
+  var WEATHER = 'http://weather.town.example';
+
+  /* ======================================================================
+     结构化数据：章节、线索
+     ====================================================================== */
+
+  var STAGES = ['NORMAL', 'MESSAGE', 'ARCHIVE', 'HISTORY', 'MIRROR', 'FINALE', 'COMPLETE'];
+
+  var STAGE_META = [
+    { key: 'NORMAL', title: '第一章 · 正常的六月十八日', summary: '2003 年 6 月 18 日，晚上 20:03。你打开了青藤小站，读到了阿藤的《梅雨天的午后》。' },
+    { key: 'MESSAGE', title: '第二章 · 来自明天的留言', summary: '留言本里出现了一条日期为 2003-06-19 的留言；随笔多出了一段本不该存在的补记。' },
+    { key: 'ARCHIVE', title: '第三章 · 不存在的软件', summary: '软件下载页多了一个没人上传过的“网页备份工具 Archive 0.9”，它生成了一份虚拟备份。' },
+    { key: 'HISTORY', title: '第四章 · 不属于玩家的历史记录', summary: '历史记录里出现了明天的访问。小城气象站的档案 0619 记录了一个还未到来的日期。' },
+    { key: 'MIRROR', title: '第五章 · 青藤小站的异常副本', summary: '镜像站里站长介绍消失了，文章顺序被打乱，留言回复开始对着你说话。' },
+    { key: 'FINALE', title: '最终章 · 最后一条留言', summary: '“如果你能看到这条留言，请告诉我现在还是十八号。”你回答了它。' },
+    { key: 'COMPLETE', title: '结局 · 现在还是十八号', summary: '青藤小站留在了 6 月 18 日，连接在 2003-06-19 00:00 断开；访问计数多出了一位访客，时间仍在走动。' }
+  ];
+
+  var CLUES = {
+    tomorrowMessage: { label: '来自明天的留言', text: '2003-06-19 20:03 的匿名留言：“明天的这个时候，阿藤不在了。你会回来刷新这页。”' },
+    archiveTool: { label: 'Archive 0.9', text: '随笔补记里出现了一个没人上传过的工具：网页备份工具 Archive 0.9。' },
+    archiveFile: { label: '网页备份 qingteng_backup.arc', text: '保存到虚拟“我的文档”的备份文件，里面有 6 月 18 日和 6 月 19 日两份存档。' },
+    archiveNumber: { label: '观测档案编号 0619', text: '两份存档里不一致的访客数字、消失的那句话，以及页脚注释，都指向档案编号 0619。' },
+    weatherArchive: { label: '小城气象站 · 2003-06-19 观测档案', text: '明天的观测记录里混进了一段不属于气象仪器的文字，反复出现同一个镜像地址。' },
+    mirrorAddress: { label: '镜像地址 mirror.qingteng.net', text: '小城气象站的异常快照指向青藤小站的镜像副本：http://mirror.qingteng.net/ 。' },
+    lastMessage: { label: '最后一条留言', text: '“如果你能看到这条留言，请告诉我现在还是十八号。”它没有预言任何事，只是在等人回答。' },
+    truth: { label: '现在还是十八号', text: '你用日期 2003-06-18 和那句回答，完成了最后一次验证。' }
+  };
+
+  var CLAIM_ORDER = ['tomorrowMessage', 'archiveTool', 'archiveFile', 'archiveNumber', 'weatherArchive', 'mirrorAddress', 'lastMessage', 'truth'];
+  var CN_NUM = ['一', '二', '三', '四', '五', '六', '七'];
+
+  /* ======================================================================
+     基础工具
+     ====================================================================== */
+
+  function flag(name, fallback) {
+    return QT.Story.flag(name, fallback);
+  }
+
+  function setFlag(name, value) {
+    return QT.Story.setFlag(name, value);
+  }
+
+  function stageName() {
+    var idx = QT.Story.stage();
+    if (idx < 0) idx = 0;
+    if (idx >= STAGES.length) idx = STAGES.length - 1;
+    return STAGES[idx];
+  }
+
+  function stageIndex() {
+    return STAGES.indexOf(stageName());
+  }
+
+  function isAtLeast(name) {
+    return stageIndex() >= STAGES.indexOf(name);
+  }
+
+  function markEvent(id) {
+    var events = flag('events', {});
+    if (!events || typeof events !== 'object') events = {};
+    if (events[id]) return;
+    events[id] = true;
+    setFlag('events', events);
+  }
+
+  function eventDone(id) {
+    var events = flag('events', {});
+    return !!(events && events[id]);
+  }
+
+  function cluesMap() {
+    var map = flag('clues', {});
+    return map && typeof map === 'object' ? map : {};
+  }
+
+  function addClue(id) {
+    if (!CLUES[id]) return false;
+    var map = cluesMap();
+    if (map[id]) return false;
+    map[id] = true;
+    setFlag('clues', map);
+    if (QT.Sound) QT.Sound.play('unlock');
+    toast('已记下线索：' + CLUES[id].label);
+    emitter.emit('clue', { id: id });
+    noteProgress();
+    return true;
+  }
+
+  function hasClue(id) {
+    return !!cluesMap()[id];
+  }
+
+  var emitter = QT.createEmitter();
+  var idleSeconds = 0;
+  var hintLevel = 0;
+  var hintTimer = null;
+  var toastTimer = null;
+  var idleTimer = null;
+  var endingTimer = null;
+  var initialized = false;
+
+  /* ======================================================================
+     GameState（唯一剧情状态出口）
+     ====================================================================== */
+
+  QT.GameState = {
+    STAGES: STAGES.slice(),
+    CLUES: CLUES,
+    stageName: stageName,
+    stageIndex: stageIndex,
+    isAtLeast: isAtLeast,
+    stageLabel: function () {
+      var i = stageIndex();
+      var meta = STAGE_META[i] || STAGE_META[0];
+      return meta.title;
+    },
+    flag: flag,
+    setFlag: setFlag,
+    addClue: addClue,
+    hasClue: hasClue,
+    clues: function () {
+      var map = cluesMap();
+      return CLAIM_ORDER.filter(function (id) { return !!map[id]; }).map(function (id) {
+        return { id: id, label: CLUES[id].label, text: CLUES[id].text };
+      });
+    },
+    markEvent: markEvent,
+    eventDone: eventDone,
+    historyLog: function () {
+      var log = QT.State.get('history.log', []);
+      return Array.isArray(log) ? log : [];
+    },
+    reset: function () {
+      QT.Story.reset();
+    }
+  };
+
+  /* ======================================================================
+     UI：轻提示 / 提示气泡 / 提示按钮
+     ====================================================================== */
+
+  function toast(text, ms) {
+    var el = document.getElementById('game-toast');
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+    el.classList.remove('is-show');
+    void el.offsetWidth;
+    el.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove('is-show');
+      toastTimer = setTimeout(function () { el.hidden = true; }, 260);
+    }, Math.max(1400, Number(ms) || 3600));
+  }
+
+  function hintsForStage() {
+    var s = stageName();
+    if (s === 'NORMAL') {
+      if (flag('visitedGuestbookEarly')) {
+        return [
+          '留言本今天和往常一样，还没有新留言。',
+          '阿藤最近写了一篇《梅雨天的午后》，里面提到今晚八点会有人来看留言本。',
+          '打开『心情随笔』，读一读阿藤的《梅雨天的午后》。'
+        ];
+      }
+      return [
+        '先随便逛逛这个 2003 年的小站吧，看看首页的更新和公告。',
+        '首页的『最近更新』里有一篇《梅雨天的午后》，阿藤好像提到了今晚的访客。',
+        '点击导航里的『心情随笔』，读一读《梅雨天的午后》。'
+      ];
+    }
+    if (s === 'MESSAGE') {
+      if (!flag('msgRead')) {
+        return [
+          '去『留言本』看看，那里多了一条日期不太对的留言。',
+          '留言本最上面有一条日期为 2003-06-19 的留言，先把折叠的部分展开。',
+          '打开『留言本』，点击最上面那条留言的『展开这条留言』。'
+        ];
+      }
+      return [
+        '那条留言说“你会回来刷新这页”。回首页看看右下角的访问计数，或者刷新一下随笔。',
+        '去『心情随笔』，刷新《梅雨天的午后》，看看有没有多出文字。',
+        '打开『心情随笔』；如果已经在那里，按 F5 或点工具栏的“刷新”。'
+      ];
+    }
+    if (s === 'ARCHIVE') {
+      if (!flag('archiveDownloaded')) {
+        return [
+          '随笔补记里提到一个没见过的工具：Archive 0.9。',
+          '去『软件下载』，列表最上面多了一项更新日期是明天的软件。',
+          '打开『软件下载』，点击 Archive 0.9 那一行的『下载』（它只会保存一个虚拟文件）。'
+        ];
+      }
+      if (!flag('archiveOpened')) {
+        return [
+          '备份已经保存到虚拟的“我的文档”里了。',
+          '回到桌面（开始菜单 → 显示桌面，或最小化浏览器），打开『我的文档』图标。',
+          '打开桌面左上角的『我的文档』，单击新出现的『qingteng_backup.arc』。'
+        ];
+      }
+      return ['打开备份文件，看看两份存档有什么不同。', '试着找找两份存档里消失的那句话。', '页脚注释里有一个四位数字：0619。'];
+    }
+    if (s === 'HISTORY') {
+      if (!flag('archiveOpened')) {
+        return ['回到『我的文档』，打开那份网页备份。', '比对两份存档里日期、访客数与缺失的句子。', '页脚注释里有档案编号 0619。'];
+      }
+      if (!flag('viewedHistory')) {
+        return [
+          '备份页脚提到了“观测档案编号 0619 · 来源：小城气象站”。先看看浏览器自己的记录。',
+          '打开浏览器的『历史记录』（工具栏上的“历史”按钮），里面有一条你从没打开过的访问。',
+          '点工具栏的『历史』按钮，查看那条时间为 2003-06-19 的访问记录。'
+        ];
+      }
+      return [
+        '备份的页脚注释里有一个四位数字：0619。',
+        '去『小城气象站』（友情链接里，或从历史记录打开），在档案查询里输入 0619。',
+        '打开小城气象站首页，在“按档案编号查询”里输入 0619 并点击『查询档案』。'
+      ];
+    }
+    if (s === 'MIRROR') {
+      if (!flag('mirrorGuestbookSeen')) {
+        return [
+          '镜像站里，站长阿藤的介绍不见了；文章顺序也被打乱了。',
+          '镜像站的留言本里，回复像是在直接对你说话。',
+          '打开镜像站的『留言本』，找到置顶的最后一条留言。'
+        ];
+      }
+      return ['最后一条留言在等你回答。', '在镜像留言本下方填写日期：2003-06-18。', '日期填 2003-06-18；回答填档案编号 0619，或者“现在还是十八号”。'];
+    }
+    if (s === 'FINALE') {
+      return [
+        '最后一条留言说：“请告诉我现在还是十八号。”',
+        '在留言下方的验证框里，日期填 2003-06-18（或 2003年6月18日）。',
+        '日期填 2003-06-18；回答填档案编号 0619，或者“现在还是十八号”。'
+      ];
+    }
+    return [
+      '你已经通关了。可以在结局页选择『重新开始』或『章节回顾』。',
+      '如果还想重温，可以在结局页点击『章节回顾』。',
+      '游戏已经结束。时间仍在继续走动。'
+    ];
+  }
+
+  function showHintBubble(auto) {
+    var bubble = document.getElementById('hint-bubble');
+    if (!bubble) return;
+    var hints = hintsForStage();
+    if (hintLevel < 1) hintLevel = 1;
+    if (hintLevel > 3) hintLevel = 3;
+    var text = hints[hintLevel - 1] || hints[0];
+    var stageLabel = STAGE_META[stageIndex()] ? STAGE_META[stageIndex()].title.split(' · ')[0] : '';
+    bubble.innerHTML = '' +
+      '<div class="hint-head">' +
+        '<span class="hint-title">提示 ' + hintLevel + '/3' + (stageLabel ? ' · ' + stageLabel : '') + '</span>' +
+        '<button type="button" class="hint-close" data-hint-close aria-label="关闭提示">×</button>' +
+      '</div>' +
+      '<p class="hint-text">' + esc(text) + '</p>' +
+      '<div class="hint-foot">' +
+        '<button type="button" class="hint-next" data-hint-next>' + (hintLevel < 3 ? '再看一条提示' : '收起提示') + '</button>' +
+      '</div>';
+    bubble.hidden = false;
+    bubble.classList.toggle('is-auto', !!auto);
+    bubble.classList.remove('is-show');
+    void bubble.offsetWidth;
+    bubble.classList.add('is-show');
+    var btn = document.getElementById('status-hint');
+    if (btn) btn.classList.remove('has-new');
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(hideHintBubble, auto ? 12000 : 18000);
+  }
+
+  function hideHintBubble() {
+    var bubble = document.getElementById('hint-bubble');
+    if (bubble) {
+      bubble.classList.remove('is-show');
+      bubble.hidden = true;
+    }
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+  }
+
+  function showHint() {
+    var bubble = document.getElementById('hint-bubble');
+    if (bubble && !bubble.hidden && hintLevel >= 1) {
+      // 手动再次点击：继续下一条提示；第三条时收起
+      if (hintLevel >= 3) {
+        hideHintBubble();
+        hintLevel = 0;
+        return;
+      }
+      hintLevel += 1;
+    } else {
+      hintLevel = 1;
+    }
+    showHintBubble(false);
+    if (QT.Sound) QT.Sound.play('click');
+  }
+
+  function noteProgress() {
+    idleSeconds = 0;
+    var btn = document.getElementById('status-hint');
+    if (btn) btn.classList.remove('has-new');
+  }
+
+  function startIdleNudges() {
+    if (idleTimer) return;
+    idleTimer = setInterval(function () {
+      if (!initialized) return;
+      if (document.visibilityState === 'hidden') return;
+      if (stageName() === 'COMPLETE') return;
+      if (QT.Dialog && QT.Dialog.isOpen()) return;
+      idleSeconds += 1;
+      var thresholds = [45, 90, 150];
+      var nextIndex = hintLevel;
+      if (nextIndex < 3 && idleSeconds >= thresholds[nextIndex]) {
+        hintLevel = nextIndex + 1;
+        showHintBubble(true);
+        var btn = document.getElementById('status-hint');
+        if (btn) btn.classList.add('has-new');
+        emitter.emit('nudge', { level: hintLevel });
+      }
+    }, 1000);
+  }
+
+  function bindHintUI() {
+    var btn = document.getElementById('status-hint');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        showHint();
+      });
+    }
+    var bubble = document.getElementById('hint-bubble');
+    if (bubble) {
+      bubble.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        if (target.closest('[data-hint-close]')) {
+          hideHintBubble();
+          hintLevel = 0;
+          return;
+        }
+        if (target.closest('[data-hint-next]')) {
+          if (hintLevel >= 3) {
+            hideHintBubble();
+            hintLevel = 0;
+          } else {
+            hintLevel += 1;
+            showHintBubble(false);
+          }
+        }
+      });
+    }
+  }
+
+  /* ======================================================================
+     剧情阶段推进
+     ====================================================================== */
+
+  function goStage(name) {
+    var next = STAGES.indexOf(name);
+    var cur = QT.Story.stage();
+    if (next < 0 || next <= cur) return false;
+    var from = STAGES[cur] || 'NORMAL';
+    QT.Story.setStage(next);
+    hintLevel = 0;
+    idleSeconds = 0;
+    hideHintBubble();
+    var btn = document.getElementById('status-hint');
+    if (btn) btn.classList.remove('has-new');
+    emitter.emit('stage', { from: from, to: name });
+    return true;
+  }
+
+  /* ======================================================================
+     页面渲染用状态判断
+     ====================================================================== */
+
+  function mirrorRefreshes() {
+    var n = Number(flag('mirrorRefreshes', 0)) || 0;
+    return Math.min(6, Math.max(0, n));
+  }
+
+  function mirrorLevel() {
+    return Math.min(3, mirrorRefreshes());
+  }
+
+  function isEndingHome() {
+    return !!flag('finalAccepted') && !flag('endingDone');
+  }
+
+  function isEnded() {
+    return stageName() === 'COMPLETE' && !!flag('endingDone');
+  }
+
+  /* ======================================================================
+     虚构站点页面：小城气象站
+     ====================================================================== */
+
+  function stationHeader() {
+    return '' +
+      '<div class="site-top wx-top">' +
+        '<div class="site-brand">' +
+          '<span class="wx-logo" aria-hidden="true">' +
+            '<svg viewBox="0 0 40 40" width="40" height="40"><rect x="2" y="2" width="36" height="36" fill="#245f8f"/><rect x="4" y="4" width="32" height="32" fill="#bfe3f5"/><circle cx="14" cy="14" r="5" fill="#f6c744" stroke="#b07a10" stroke-width="1"/><path d="M21 22h10v4H21zM24 18h9v4h-9zM19 26h12v4H19z" fill="#fff" stroke="#4c7e9c" stroke-width="1"/><path d="M23 30l-1 4M27 30l-1 4M31 30l-1 4" stroke="#3a79b5" stroke-width="1.4"/></svg>' +
+          '</span>' +
+          '<div>' +
+            '<div class="site-name">小城气象站</div>' +
+            '<div class="site-tagline">TONGCHENG WEATHER STATION · 每天为您记录小城的阴晴</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="site-top-right">' +
+          '<div class="site-utils"><span class="wx-utils">本站由市气象站主办</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="site-nav" role="navigation" aria-label="气象站导航">' +
+        '<a href="' + WEATHER + '/" data-nav="' + WEATHER + '/">本站首页</a>' +
+        '<a href="' + WEATHER + '/observe/0618.html" data-nav="' + WEATHER + '/observe/0618.html">历史观测档案</a>' +
+        '<span class="site-nav-date">2003年6月18日 星期三</span>' +
+      '</div>';
+  }
+
+  function stationFooter() {
+    return '' +
+      '<div class="site-footer">' +
+        '<p>小城气象站 · 观测员：老唐 · 数据仅供游戏内剧情使用</p>' +
+        '<p class="footer-small">本站为虚构站点 · 观测记录每日 00:00 归档</p>' +
+      '</div>';
+  }
+
+  function stationPage(options) {
+    return K.sitePage({
+      activeId: '',
+      heading: '',
+      main: options.main || '',
+      side: options.side || '',
+      header: stationHeader(),
+      footer: stationFooter(),
+      siteClass: 'wx-site'
+    });
+  }
+
+  function renderWeatherHome() {
+    var reachable = isAtLeast('HISTORY') && flag('archiveOpened');
+    var notice = reachable
+      ? '<div class="notice wx-notice-odd"><div class="notice-hd">【值班记录】</div>' +
+          '<p>自动观测仪在凌晨记录到一段不属于气象数据的信号，已封存为档案 <strong>0619</strong>。请值班员核对编号后调阅。</p>' +
+          '<p class="notice-sign">—— 老唐　2003.06.18 深夜</p></div>'
+      : '<div class="notice"><div class="notice-hd">【站点启事】</div>' +
+          '<p>最近线路不太稳定，如果打不开页面请稍后再试。</p>' +
+          '<p>历史观测档案只收录已经完成观测的日期，调阅时请先输入四位档案编号（月月日日，例如 0618）。</p>' +
+          '<p class="notice-sign">—— 值班员 老唐</p></div>';
+
+    var main = '' +
+      '<div class="page-heading"><h1>小城气象站</h1><div class="crumb">本站首页 &gt; 今日天气与档案查询</div></div>' +
+      '<p class="page-intro">小城不大，天气却总有自己的脾气。这里记录每天的实况，也保存过去的观测档案。</p>' +
+      K.box('今日实况 · 2003年6月18日 星期三',
+        '<table class="dlg-kv wx-table">' +
+          '<tr><th>天气</th><td>小雨，傍晚转阴</td></tr>' +
+          '<tr><th>气温</th><td>20℃ ～ 24℃</td></tr>' +
+          '<tr><th>相对湿度</th><td>86%</td></tr>' +
+          '<tr><th>气压</th><td>1004 hPa（缓慢下降）</td></tr>' +
+          '<tr><th>风向风力</th><td>东南风 2 级</td></tr>' +
+          '<tr><th>明日预报</th><td>小雨转阴，夜间有雾；能见度较低，请早归。（值班员手工录入）</td></tr>' +
+        '</table>'
+      ) +
+      K.box('历史观测档案查询',
+        '<ul class="wx-archive-list">' +
+          '<li><a href="' + WEATHER + '/observe/0618.html" data-nav="' + WEATHER + '/observe/0618.html">编号 0618 · 2003-06-18 观测档案</a><span class="wx-status">已归档</span></li>' +
+          '<li><a href="' + WEATHER + '/observe/0617.html" data-nav="' + WEATHER + '/observe/0617.html">编号 0617 · 2003-06-17 观测档案</a><span class="wx-status">已归档</span></li>' +
+        '</ul>' +
+        '<form class="wx-form" data-form-action="wx-lookup" action="#" autocomplete="off">' +
+          '<label class="wx-label" for="wx-code">按档案编号查询：</label>' +
+          '<input class="retro-input wx-input" id="wx-code" name="code" type="text" inputmode="numeric" maxlength="10" placeholder="四位编号，例如 0618" autocomplete="off">' +
+          '<button type="submit" class="retro-btn is-primary">查询档案</button>' +
+        '</form>' +
+        '<p class="wx-msg" id="wx-msg" role="status" aria-live="polite"></p>' +
+        '<p class="wx-note">说明：输入四位编号（月月日日）即可调阅当日观测档案；尚未完成观测的日期无法查询。</p>'
+      );
+
+    var side = notice +
+      K.box('关于本站',
+        '<ul class="side-links">' +
+          '<li>本站由小城气象站主办，观测员老唐负责每日记录。</li>' +
+          '<li>自动观测仪每天 00:00 归档前一天的记录。</li>' +
+          '<li>档案编号规则：月月日日，例如 6 月 18 日记作 0618。</li>' +
+        '</ul>'
+      ) +
+      K.box('友情链接',
+        '<ul class="side-links">' +
+          '<li><a href="' + SITE + '/" data-external="1">青藤小站</a></li>' +
+          '<li><a href="http://www.fengqiao.example/" data-external="1">枫桥夜话</a></li>' +
+        '</ul>'
+      );
+
+    return stationPage({ main: main, side: side });
+  }
+
+  function renderWeather0618() {
+    var main = '' +
+      '<div class="page-heading"><h1>历史观测档案 · 编号 0618</h1><div class="crumb"><a href="' + WEATHER + '/" data-nav="' + WEATHER + '/">小城气象站</a> &gt; 历史观测档案</div></div>' +
+      K.box('2003-06-18 观测记录',
+        '<table class="dlg-kv wx-table">' +
+          '<tr><th>观测日期</th><td>2003-06-18（星期三）</td></tr>' +
+          '<tr><th>天气</th><td>小雨，傍晚转阴</td></tr>' +
+          '<tr><th>气温</th><td>20℃ ～ 24℃</td></tr>' +
+          '<tr><th>气压</th><td>1004 hPa</td></tr>' +
+          '<tr><th>观测员</th><td>老唐</td></tr>' +
+          '<tr><th>备注</th><td>雨从早上一直下到傍晚。自动观测仪运行正常，归档时间 20:00。</td></tr>' +
+        '</table>' +
+        '<p class="more"><a href="' + WEATHER + '/' + '" data-nav="' + WEATHER + '/">返回查询其他档案 &gt;&gt;</a></p>'
+      );
+    var side = K.box('档案说明', '<ul class="side-links"><li>这是目前最新的一份已归档观测记录。</li><li>编号 0619 的档案尚未出现在公开目录中。</li></ul>');
+    return stationPage({ main: main, side: side });
+  }
+
+  function renderWeather0619() {
+    if (!isAtLeast('HISTORY') || !flag('archiveOpened')) {
+      return renderWeatherLocked();
+    }
+    var main = '' +
+      '<div class="page-heading"><h1>历史观测档案 · 编号 0619</h1><div class="crumb"><a href="' + WEATHER + '/" data-nav="' + WEATHER + '/">小城气象站</a> &gt; 历史观测档案</div></div>' +
+      '<p class="page-intro">以下档案由自动观测仪于 2003-06-19 00:00 归档。归档时，仪器似乎还记录了别的东西。</p>' +
+      K.box('2003-06-19 观测记录（未到期）',
+        '<table class="dlg-kv wx-table">' +
+          '<tr><th>观测日期</th><td>2003-06-19（星期四）<span class="wx-row-tag">明天</span></td></tr>' +
+          '<tr><th>天气</th><td>小雨转阴，夜间有雾</td></tr>' +
+          '<tr><th>气温</th><td>19℃ ～ 23℃</td></tr>' +
+          '<tr><th>气压</th><td>997 hPa（持续下降）</td></tr>' +
+          '<tr><th>能见度</th><td>偏低（夜间不足 1 公里）</td></tr>' +
+          '<tr><th>观测员</th><td>老唐</td></tr>' +
+        '</table>' +
+        '<div class="wx-note-box">' +
+          '<p class="wx-note-hd">【值班员备注】</p>' +
+          '<p>凌晨 0 时的自动记录里混进了一段不属于气象仪器的文字。它反复出现同一个地址：</p>' +
+          '<p class="wx-url">' + esc(MIRROR + '/') + '</p>' +
+          '<p>我不知道那是什么。我也查不到 6 月 19 日——今天明明才 6 月 18 日。请看到这条记录的人，替我去看一眼。</p>' +
+          '<p class="wx-sign">—— 老唐</p>' +
+        '</div>'
+      ) +
+      K.box('异常网页快照（随档案自动保存）',
+        '<div class="wx-snapshot">' +
+          '<div class="wx-snap-bar"><span>快照来源：www.qingteng.net</span><span>同步时间：2003-06-19 00:00</span></div>' +
+          '<div class="wx-snap-page">' +
+            '<div class="wx-snap-title">青藤小站<span class="wx-snap-tag">镜像副本</span></div>' +
+            '<ul class="wx-snap-list">' +
+              '<li>站长资料：<strong>缺失</strong></li>' +
+              '<li>文章顺序：<strong>已打乱</strong></li>' +
+              '<li>留言回复：<strong>异常（正在与访客对话）</strong></li>' +
+              '<li>镜像地址：<a href="' + MIRROR + '/" data-external="1">' + esc(MIRROR + '/') + '</a></li>' +
+            '</ul>' +
+          '</div>' +
+          '<p class="wx-snap-foot">注：快照只包含站点框架与少量文字，原页面似乎正在被覆盖。</p>' +
+        '</div>' +
+        '<p class="more"><a href="' + MIRROR + '/" data-external="1">打开镜像快照 &gt;&gt;</a></p>'
+      );
+    var side = K.box('观测档案', '<ul class="side-links"><li>档案编号：0619</li><li>归档时间：2003-06-19 00:00</li><li>观测员：老唐</li></ul>') +
+      '<div class="notice wx-notice-odd"><div class="notice-hd">【提示】</div><p>这个地址不属于 2003 年 6 月 18 日。如果你打开它，看到的可能不是阿藤今天的小站。</p></div>';
+    return stationPage({ main: main, side: side });
+  }
+
+  function renderWeatherLocked() {
+    var main = '' +
+      '<div class="page-heading"><h1>历史观测档案 · 编号 0619</h1><div class="crumb"><a href="' + WEATHER + '/" data-nav="' + WEATHER + '/">小城气象站</a> &gt; 历史观测档案</div></div>' +
+      K.box('档案尚未归档',
+        '<p class="wx-locked">编号 <strong>0619</strong> 的观测档案尚未归档。</p>' +
+        '<p class="wx-locked">自动观测仪只会在观测完成后的 00:00 生成档案。这个日期还没有到来。</p>' +
+        '<p class="more"><a href="' + WEATHER + '/" data-nav="' + WEATHER + '/">返回小城气象站首页 &gt;&gt;</a></p>'
+      );
+    var side = '<div class="notice"><div class="notice-hd">【页面提示】</div><p>该档案需要先从别处取得对应的档案编号与线索，才会出现在这里。</p></div>';
+    return stationPage({ main: main, side: side });
+  }
+
+  function renderWeatherNotFound(ctx) {
+    var main = '' +
+      '<div class="page-heading"><h1>404 - 没有这份观测档案</h1><div class="crumb"><a href="' + WEATHER + '/" data-nav="' + WEATHER + '/">小城气象站</a> &gt; 404</div></div>' +
+      K.box('没有找到对应的记录',
+        '<p class="wx-locked">本站没有找到您要查询的档案：</p>' +
+        '<p class="wx-url">' + esc(ctx && ctx.url ? ctx.url : '') + '</p>' +
+        '<p>请检查档案编号是否正确。公开目录中目前只收录到 2003-06-18。</p>' +
+        '<p class="more"><a href="' + WEATHER + '/" data-nav="' + WEATHER + '/">返回小城气象站首页 &gt;&gt;</a></p>'
+      );
+    return stationPage({ main: main, side: '<div class="notice"><div class="notice-hd">【友情链接】</div><p><a href="' + SITE + '/" data-external="1">青藤小站</a></p></div>' });
+  }
+
+  /* ======================================================================
+     虚构站点页面：镜像站
+     ====================================================================== */
+
+  var MIRROR_NAV = [
+    { id: 'home', label: '首页', path: '/' },
+    { id: 'diary', label: '心情随笔', path: '/diary.html' },
+    { id: 'downloads', label: '软件下载', path: '/download.html' },
+    { id: 'guestbook', label: '留言本', path: '/guestbook.html' },
+    { id: 'about', label: '关于本站', path: '/about.html' }
+  ];
+
+  function mirrorHeader(activeId, level) {
+    var nav = MIRROR_NAV.map(function (item) {
+      var active = item.id === activeId ? ' class="is-active"' : '';
+      if (level >= 1 && (item.id === 'downloads' || item.id === 'about')) {
+        return '<a href="' + MIRROR + item.path + '" data-nav="' + item.path + '" class="mirror-link-lost"' + active + '>' + item.label + '</a>';
+      }
+      return '<a href="' + MIRROR + item.path + '" data-nav="' + item.path + '"' + active + '>' + item.label + '</a>';
+    }).join('');
+    var utils = level >= 2
+      ? '<span class="mirror-utils-dead">设为首页</span> | <span class="mirror-utils-dead">加入收藏</span>'
+      : '<a href="#" data-action="set-home">设为首页</a> | <a href="#" data-action="add-favorite">加入收藏</a>';
+    var tagline = level >= 1 ? 'QINGTENG ONLINE · 镜像同步于 2003-06-19 00:00' : 'QINGTENG ONLINE · 记录平凡的日子';
+    var dateText = level >= 1 ? '2003年6月19日 星期四' : '2003年6月18日 星期三';
+    return '' +
+      '<div class="site-top mirror-top">' +
+        '<div class="site-brand">' +
+          '<img class="site-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDwhLS0g6Z2S6Jek5bCP56uZ5Y6f5Yib5YOP57Sg56uZ5qCH77ya56qX5qGG6YeM55qE5bi45pil6JekIC0tPgogIDxyZWN0IHg9IjQiIHk9IjIiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0NCIgZmlsbD0iIzJmNmM4ZiIvPgogIDxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzJmNmM4ZiIvPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgZmlsbD0iI2VlZjdmMiIvPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSIzNiIgaGVpZ2h0PSIyIiBmaWxsPSIjY2ZlNGVjIi8+CgogIDwhLS0g6JOd6Imy5bCP6IqxIC0tPgogIDxyZWN0IHg9IjEyIiB5PSI5IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjNWI5YmQ1Ii8+CiAgPHJlY3QgeD0iMTQiIHk9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSIyIiBmaWxsPSIjZjVlNmE4Ii8+CgogIDwhLS0g6Jek6JSTIC0tPgogIDxyZWN0IHg9IjIyIiB5PSIyOCIgd2lkdGg9IjIiIGhlaWdodD0iMTQiIGZpbGw9IiMyYzY2NDgiLz4KICA8cmVjdCB4PSIyMCIgeT0iMzgiIHdpZHRoPSI2IiBoZWlnaHQ9IjIiIGZpbGw9IiMyYzY2NDgiLz4KICA8cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSIyIiBoZWlnaHQ9IjYiIGZpbGw9IiMyYzY2NDgiLz4KICA8cmVjdCB4PSIyNiIgeT0iMjAiIHdpZHRoPSIyIiBoZWlnaHQ9IjQiIGZpbGw9IiMyYzY2NDgiLz4KICA8cmVjdCB4PSIyMiIgeT0iMjAiIHdpZHRoPSIyIiBoZWlnaHQ9IjQiIGZpbGw9IiMyYzY2NDgiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjIiIGZpbGw9IiMyYzY2NDgiLz4KICA8cmVjdCB4PSIyNCIgeT0iMzIiIHdpZHRoPSI2IiBoZWlnaHQ9IjIiIGZpbGw9IiMyYzY2NDgiLz4KCiAgPCEtLSDlj7PkuIrlpKflj7YgLS0+CiAgPHJlY3QgeD0iMzIiIHk9IjEwIiB3aWR0aD0iNCIgaGVpZ2h0PSIyIiBmaWxsPSIjMmY3YTRmIi8+CiAgPHJlY3QgeD0iMjgiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iNCIgZmlsbD0iIzJmN2E0ZiIvPgogIDxyZWN0IHg9IjI2IiB5PSIxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjYiIGZpbGw9IiMyZjdhNGYiLz4KICA8cmVjdCB4PSIyOCIgeT0iMjIiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0IiBmaWxsPSIjMmY3YTRmIi8+CiAgPHJlY3QgeD0iMzIiIHk9IjI2IiB3aWR0aD0iNCIgaGVpZ2h0PSIyIiBmaWxsPSIjMmY3YTRmIi8+CiAgPHJlY3QgeD0iMzAiIHk9IjE0IiB3aWR0aD0iOCIgaGVpZ2h0PSIyIiBmaWxsPSIjNDlhMDY0Ii8+CiAgPHJlY3QgeD0iMjgiIHk9IjE2IiB3aWR0aD0iMTIiIGhlaWdodD0iNCIgZmlsbD0iIzQ5YTA2NCIvPgogIDxyZWN0IHg9IjMwIiB5PSIyMCIgd2lkdGg9IjgiIGhlaWdodD0iNCIgZmlsbD0iIzQ5YTA2NCIvPgogIDxyZWN0IHg9IjI4IiB5PSIxNiIgd2lkdGg9IjYiIGhlaWdodD0iMiIgZmlsbD0iIzg0Yzk4NiIvPgogIDxyZWN0IHg9IjMwIiB5PSIxOCIgd2lkdGg9IjQiIGhlaWdodD0iMiIgZmlsbD0iIzg0Yzk4NiIvPgogIDxyZWN0IHg9IjM0IiB5PSIxOCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzJmN2E0ZiIvPgoKICA8IS0tIOW3puS+p+S4reiRiSAtLT4KICA8cmVjdCB4PSIxMiIgeT0iMTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjIiIGZpbGw9IiMyZjdhNGYiLz4KICA8cmVjdCB4PSI4IiB5PSIxOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQiIGZpbGw9IiMyZjdhNGYiLz4KICA8cmVjdCB4PSI2IiB5PSIyMiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjYiIGZpbGw9IiMyZjdhNGYiLz4KICA8cmVjdCB4PSI4IiB5PSIyOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQiIGZpbGw9IiMyZjdhNGYiLz4KICA8cmVjdCB4PSIxMiIgeT0iMzIiIHdpZHRoPSI0IiBoZWlnaHQ9IjIiIGZpbGw9IiMyZjdhNGYiLz4KICA8cmVjdCB4PSIxMCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjIiIGZpbGw9IiMzZDhlNWEiLz4KICA8cmVjdCB4PSI4IiB5PSIyMiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQiIGZpbGw9IiMzZDhlNWEiLz4KICA8cmVjdCB4PSIxMCIgeT0iMjYiIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIGZpbGw9IiMzZDhlNWEiLz4KICA8cmVjdCB4PSI4IiB5PSIyMiIgd2lkdGg9IjYiIGhlaWdodD0iMiIgZmlsbD0iIzc2YmY3ZSIvPgogIDxyZWN0IHg9IjE0IiB5PSIyNCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzJmN2E0ZiIvPgoKICA8IS0tIOWPs+S4i+Wwj+WPtiAtLT4KICA8cmVjdCB4PSIzNCIgeT0iMjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjIiIGZpbGw9IiMyZjdhNGYiLz4KICA8cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0IiBmaWxsPSIjMmY3YTRmIi8+CiAgPHJlY3QgeD0iMjgiIHk9IjM0IiB3aWR0aD0iMTYiIGhlaWdodD0iNCIgZmlsbD0iIzJmN2E0ZiIvPgogIDxyZWN0IHg9IjMyIiB5PSIzOCIgd2lkdGg9IjgiIGhlaWdodD0iMiIgZmlsbD0iIzJmN2E0ZiIvPgogIDxyZWN0IHg9IjMyIiB5PSIzMiIgd2lkdGg9IjgiIGhlaWdodD0iMiIgZmlsbD0iIzQ5YTA2NCIvPgogIDxyZWN0IHg9IjMwIiB5PSIzNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjIiIGZpbGw9IiM0OWEwNjQiLz4KICA8cmVjdCB4PSIzMiIgeT0iMzIiIHdpZHRoPSI0IiBoZWlnaHQ9IjIiIGZpbGw9IiM4NGM5ODYiLz4KPC9zdmc+Cg==" width="46" height="46" alt="青藤小站站标">' +
+          '<div>' +
+            '<div class="site-name">青藤小站</div>' +
+            '<div class="site-tagline">' + tagline + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="site-top-right">' +
+          '<img class="site-badge" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAzMSIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjMxIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI4OCIgaGVpZ2h0PSIzMSIgZmlsbD0iIzE3M2Y1NyIvPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI4NiIgaGVpZ2h0PSIyOSIgZmlsbD0iIzJkNzM5NSIvPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI4NiIgaGVpZ2h0PSIxIiBmaWxsPSIjNmFiMGNkIi8+CiAgPHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMjciIGZpbGw9IiM2YWIwY2QiLz4KICA8cmVjdCB4PSIxIiB5PSI0IiB3aWR0aD0iODYiIGhlaWdodD0iOCIgZmlsbD0iIzNiODlhYiIvPgogIDwhLS0g5L2O5YiG6L6o546H6L+c5bGx5LiO5LqRIC0tPgogIDxyZWN0IHg9IjMwIiB5PSIyMSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjIiIGZpbGw9IiM0ZDlhNzIiLz4KICA8cmVjdCB4PSIzOCIgeT0iMTkiIHdpZHRoPSI0OCIgaGVpZ2h0PSIyIiBmaWxsPSIjNGQ5YTcyIi8+CiAgPHJlY3QgeD0iNDgiIHk9IjE3IiB3aWR0aD0iMzQiIGhlaWdodD0iMiIgZmlsbD0iIzYyYWQ3ZSIvPgogIDxyZWN0IHg9IjYwIiB5PSIyMyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjQiIGZpbGw9IiMyNjY0NDciLz4KICA8cmVjdCB4PSI0NiIgeT0iMjciIHdpZHRoPSI0MCIgaGVpZ2h0PSIyIiBmaWxsPSIjMjY2NDQ3Ii8+CiAgPHJlY3QgeD0iNjIiIHk9IjMiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxIiBmaWxsPSIjYmZlMGVlIi8+CiAgPHJlY3QgeD0iNTgiIHk9IjQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxIiBmaWxsPSIjZDVlYmY0Ii8+CiAgPCEtLSDlg4/ntKDol6Tlj7YgLS0+CiAgPHJlY3QgeD0iNyIgeT0iOCIgd2lkdGg9IjQiIGhlaWdodD0iMiIgZmlsbD0iIzliZDI4ZiIvPgogIDxyZWN0IHg9IjUiIHk9IjEwIiB3aWR0aD0iOCIgaGVpZ2h0PSI0IiBmaWxsPSIjNThhNTZhIi8+CiAgPHJlY3QgeD0iOSIgeT0iMTQiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiMyZjdhNGYiLz4KICA8cmVjdCB4PSI3IiB5PSIxNiIgd2lkdGg9IjIiIGhlaWdodD0iNyIgZmlsbD0iIzJmN2E0ZiIvPgogIDxyZWN0IHg9IjExIiB5PSIxMCIgd2lkdGg9IjIiIGhlaWdodD0iNSIgZmlsbD0iIzJmN2E0ZiIvPgogIDxyZWN0IHg9IjEwIiB5PSI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIzIiBmaWxsPSIjMmY3YTRmIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjIwIiB3aWR0aD0iNSIgaGVpZ2h0PSIyIiBmaWxsPSIjNThhNTZhIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjE4IiB3aWR0aD0iMiIgaGVpZ2h0PSI0IiBmaWxsPSIjNThhNTZhIi8+CiAgPHRleHQgeD0iMjMiIHk9IjE1IiBmb250LWZhbWlseT0iU2ltU3VuLCAn5a6L5L2TJywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSIxIj7pnZLol6TlsI/nq5k8L3RleHQ+CiAgPHRleHQgeD0iMjMiIHk9IjI1IiBmb250LWZhbWlseT0iVGFob21hLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2IiBmaWxsPSIjZmZlNmEwIiBsZXR0ZXItc3BhY2luZz0iMC42Ij5RSU5HVEVORyAyMDAzPC90ZXh0PgogIDxyZWN0IHg9IjAiIHk9IjI5IiB3aWR0aD0iODgiIGhlaWdodD0iMSIgZmlsbD0iIzBmMmQ0MCIvPgo8L3N2Zz4K" width="88" height="31" alt="青藤小站 2003">' +
+          '<div class="site-utils">' + utils + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="site-nav mirror-nav" role="navigation" aria-label="站内导航">' +
+        nav +
+        '<span class="site-nav-date">' + dateText + '</span>' +
+      '</div>';
+  }
+
+  function mirrorFooter(level) {
+    return '' +
+      '<div class="site-footer mirror-footer">' +
+        '<p><a href="' + MIRROR + '/" data-nav="/">返回镜像首页</a><span class="sep">|</span>' +
+          '<a href="' + MIRROR + '/guestbook.html" data-nav="/guestbook.html">镜像留言本</a></p>' +
+        '<p class="footer-small">本站为镜像副本 · 同步时间 2003-06-19 00:00 · 最后更新：2003年6月19日' +
+          (level >= 2 ? ' · 已刷新 ' + mirrorRefreshes() + ' 次' : '') + '</p>' +
+      '</div>';
+  }
+
+  function mirrorPage(options) {
+    var level = mirrorLevel();
+    return K.sitePage({
+      activeId: '',
+      heading: '',
+      main: options.main || '',
+      side: options.side || '',
+      header: mirrorHeader(options.activeId || '', level),
+      footer: mirrorFooter(level),
+      siteClass: 'mirror-site mirror-level-' + level
+    });
+  }
+
+  function renderMirrorLocked() {
+    return '' +
+      '<div class="errpage" role="document">' +
+        '<div class="errpage-top">' +
+          '<svg class="errpage-icon" aria-hidden="true"><use href="#i-error"/></svg>' +
+          '<div><h1>无法显示网页</h1>' +
+          '<p class="err-lead">您正在查找的网页目前不可用。这台电脑还没有收到该镜像的同步数据。</p></div>' +
+        '</div>' +
+        '<p>请尝试以下操作：</p>' +
+        '<ul>' +
+          '<li>确认地址栏中的网址拼写正确。</li>' +
+          '<li>返回上一页，继续浏览青藤小站。</li>' +
+        '</ul>' +
+        '<div class="errpage-tech"><strong>无法找到服务器或 DNS 错误</strong><br>Internet 区域 · 蓝帆浏览器 6.0<br>镜像尚未同步</div>' +
+        '<p class="errpage-links"><a href="' + SITE + '/" data-nav="/">返回青藤小站首页</a></p>' +
+      '</div>';
+  }
+
+  function mirrorNoticeHTML() {
+    var level = mirrorLevel();
+    var count = mirrorRefreshes();
+    var title, text;
+    if (level === 0) {
+      title = '【镜像公告】';
+      text = '本站镜像同步于 2003-06-19 00:00。距离断开连接还有 <strong class="mirror-countdown">03:57:00</strong>。如果页面出现重影，请不要刷新。';
+    } else if (level === 1) {
+      title = '【镜像公告】';
+      text = '你刷新了 1 次。每刷新一次，这里就会少一点东西。距离断开连接还有 <strong class="mirror-countdown">03:57:00</strong>。';
+    } else if (level === 2) {
+      title = '【镜像公告】';
+      text = '你刷新了 ' + count + ' 次。有些页面已经不在镜像里了。距离断开连接还有 <strong class="mirror-countdown">03:57:00</strong>。';
+    } else {
+      title = '【最后公告】';
+      text = '你刷新了 ' + count + ' 次。这里已经没有新的东西了。距离断开连接还有 <strong class="mirror-countdown">03:57:00</strong>。';
+    }
+    return '<div class="notice mirror-notice"><div class="notice-hd">' + title + '</div><p>' + text + '</p><p class="notice-sign">—— 镜像同步程序</p></div>';
+  }
+
+  function renderMirrorHome() {
+    if (!isAtLeast('MIRROR')) return renderMirrorLocked();
+    var level = mirrorLevel();
+    var titles = ['欢迎来到青藤小站。', '欢迎回到青藤小站。', '你还在刷新这一页。', '这里已经没有新的东西了。'];
+    var leads = [
+      '这里是阿藤的个人小站，建于 2001 年 4 月。平时放一些随笔、喜欢的软件和朋友们的话。只是在这一份副本里，关于站长的那一栏不见了。',
+      '这里是阿藤的个人小站。刚才你看到的内容已经少了一点：软件下载和关于本站的链接变成了灰色，站长介绍仍然是空的。',
+      '你每刷新一次，镜像就更接近 2003-06-19 00:00。有些句子已经不再属于今天了。',
+      '首页还在。阿藤的随笔还在。留言本里有人在等你回答最后一个问题。'
+    ];
+    var metas = ['站长：阿藤（资料缺失）', '站长：阿藤（资料缺失）', '站长：————', '站长：————'];
+    var news = '' +
+      '<li><span class="news-cat">[公告]</span><span class="news-title"><a href="' + MIRROR + '/guestbook.html" data-nav="/guestbook.html">本站将于今晚 0 时停止更新</a><span class="tag-mirror">明天</span></span><span class="news-date">2003-06-19</span></li>' +
+      '<li><span class="news-cat">[随笔]</span><span class="news-title"><a href="' + MIRROR + '/diary.html" data-nav="/diary.html">无标题（草稿）</a></span><span class="news-date">2003-06-19</span></li>' +
+      '<li><span class="news-cat">[随笔]</span><span class="news-title"><a href="' + MIRROR + '/diary.html" data-nav="/diary.html">阳台上的风铃</a></span><span class="news-date">2003-05-30</span></li>' +
+      '<li><span class="news-cat">[随笔]</span><span class="news-title"><a href="' + MIRROR + '/diary.html" data-nav="/diary.html">梅雨天的午后</a></span><span class="news-date">2003-06-15</span></li>' +
+      '<li><span class="news-cat">[站务]</span><span class="news-title"><a href="' + MIRROR + '/guestbook.html" data-nav="/guestbook.html">留言本换上了新样式</a></span><span class="news-date">2003-05-20</span></li>';
+    var featureText = level === 0
+      ? '雨已经断断续续下了三天。窗台上的搪瓷杯里泡着第二道茶，颜色淡了，热气却还在往上飘……只是画里的杯子，好像已经倒向了左边。'
+      : (level === 1
+        ? '这张配图已经从镜像里丢失了。文字还在：雨还在下，杯子倒向了左边，茶渍漫过了台历上的六月十八日。'
+        : '配图丢失。文字也只剩下这一句：你正在看一个已经过去的明天。');
+    var featureImg = level === 0
+      ? K.retroImg('rain-window', 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NCA0MiIgd2lkdGg9IjE2OCIgaGVpZ2h0PSI4NCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KICA8IS0tIOWOn+WIm+S9juWIhui+qOeOh+aPkueUu++8muWFreaciOeahOmbqOS4jueql+WPsCAtLT4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iODQiIGhlaWdodD0iNDIiIGZpbGw9IiNlN2RjYzUiLz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iODAiIGhlaWdodD0iMSIgZmlsbD0iI2YzZWNkYyIvPgogIDxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjZDhjYmIxIi8+CiAgPHJlY3QgeD0iODAiIHk9IjQiIHdpZHRoPSIyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjZDhjYmIxIi8+CgogIDwhLS0g56qX5aSW5aSp56m6IC0tPgogIDxyZWN0IHg9IjgiIHk9IjYiIHdpZHRoPSI2NiIgaGVpZ2h0PSIyNiIgZmlsbD0iI2E5YzdkNiIvPgogIDxyZWN0IHg9IjgiIHk9IjYiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0IiBmaWxsPSIjYmRkN2UyIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjkiIHdpZHRoPSIxOCIgaGVpZ2h0PSIyIiBmaWxsPSIjZDdlN2VkIi8+CiAgPHJlY3QgeD0iNDYiIHk9IjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyIiBmaWxsPSIjZDdlN2VkIi8+CiAgPHJlY3QgeD0iNTAiIHk9IjciIHdpZHRoPSI4IiBoZWlnaHQ9IjEiIGZpbGw9IiNlNWYwZjQiLz4KCiAgPCEtLSDov5zlpITmiL/lsYsgLS0+CiAgPHJlY3QgeD0iMTAiIHk9IjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMyIgZmlsbD0iIzVmN2M4OSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxNSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjIiIGZpbGw9IiM1ZjdjODkiLz4KICA8cmVjdCB4PSIxNCIgeT0iMjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4IiBmaWxsPSIjOTNhYWI1Ii8+CiAgPHJlY3QgeD0iMTciIHk9IjIyIiB3aWR0aD0iNCIgaGVpZ2h0PSIzIiBmaWxsPSIjZWRkY2EwIi8+CiAgPHJlY3QgeD0iMjUiIHk9IjIyIiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBmaWxsPSIjZWRkY2EwIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjI4IiB3aWR0aD0iMjIiIGhlaWdodD0iMyIgZmlsbD0iIzZmOGI3MyIvPgoKICA8IS0tIOagkSAtLT4KICA8cmVjdCB4PSI1OCIgeT0iMjMiIHdpZHRoPSIzIiBoZWlnaHQ9IjkiIGZpbGw9IiM2MDRhMzYiLz4KICA8cmVjdCB4PSI1NCIgeT0iMTEiIHdpZHRoPSIxNCIgaGVpZ2h0PSI0IiBmaWxsPSIjNGQ3YjU1Ii8+CiAgPHJlY3QgeD0iNTAiIHk9IjE0IiB3aWR0aD0iMjIiIGhlaWdodD0iNiIgZmlsbD0iIzRkN2I1NSIvPgogIDxyZWN0IHg9IjUyIiB5PSIyMCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjQiIGZpbGw9IiM0ZDdiNTUiLz4KICA8cmVjdCB4PSI1NiIgeT0iMTIiIHdpZHRoPSI4IiBoZWlnaHQ9IjMiIGZpbGw9IiM2YjlhNmMiLz4KICA8cmVjdCB4PSI1MiIgeT0iMTYiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0IiBmaWxsPSIjNmI5YTZjIi8+CiAgPHJlY3QgeD0iNjQiIHk9IjE4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzIiBmaWxsPSIjM2Y2ODQ5Ii8+CiAgPHJlY3QgeD0iNDgiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSI0IiBmaWxsPSIjNWY4YTY4Ii8+CiAgPHJlY3QgeD0iNjYiIHk9IjIzIiB3aWR0aD0iNiIgaGVpZ2h0PSI0IiBmaWxsPSIjNWY4YTY4Ii8+CgogIDwhLS0g6Zuo5LidIC0tPgogIDxnIGZpbGw9IiNlOGYzZjciPgogICAgPHJlY3QgeD0iMTIiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+CiAgICA8cmVjdCB4PSIyMiIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiLz4KICAgIDxyZWN0IHg9IjI4IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+CiAgICA8cmVjdCB4PSIzNSIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjQiLz4KICAgIDxyZWN0IHg9IjQ3IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMyIvPgogICAgPHJlY3QgeD0iNDQiIHk9IjIyIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+CiAgICA8cmVjdCB4PSIzNCIgeT0iMjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjQiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIyNiIgd2lkdGg9IjEiIGhlaWdodD0iMyIvPgogICAgPHJlY3QgeD0iNTYiIHk9IjIzIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+CiAgPC9nPgoKICA8IS0tIOeOu+eSg+S4iueahOawtOePoCAtLT4KICA8ZyBmaWxsPSIjZTlmNWY5Ij4KICAgIDxyZWN0IHg9IjE2IiB5PSIyMiIgd2lkdGg9IjEiIGhlaWdodD0iMiIvPgogICAgPHJlY3QgeD0iMzAiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIyIi8+CiAgICA8cmVjdCB4PSIzNyIgeT0iMjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjIiLz4KICAgIDxyZWN0IHg9IjgiIHk9IjE2IiB3aWR0aD0iMSIgaGVpZ2h0PSIyIi8+CiAgICA8cmVjdCB4PSI3MCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjIiLz4KICA8L2c+CgogIDwhLS0g56qX5qGGIC0tPgogIDxyZWN0IHg9IjUiIHk9IjMiIHdpZHRoPSI3MiIgaGVpZ2h0PSIzIiBmaWxsPSIjN2M1YzNmIi8+CiAgPHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjMiIGhlaWdodD0iMzIiIGZpbGw9IiM3YzVjM2YiLz4KICA8cmVjdCB4PSI3NCIgeT0iMyIgd2lkdGg9IjMiIGhlaWdodD0iMzIiIGZpbGw9IiM3YzVjM2YiLz4KICA8cmVjdCB4PSI1IiB5PSIzMiIgd2lkdGg9IjcyIiBoZWlnaHQ9IjMiIGZpbGw9IiM3YzVjM2YiLz4KICA8cmVjdCB4PSI2IiB5PSI0IiB3aWR0aD0iNzAiIGhlaWdodD0iMSIgZmlsbD0iI2ExN2Q1OSIvPgogIDxyZWN0IHg9IjM5IiB5PSI2IiB3aWR0aD0iMyIgaGVpZ2h0PSIyNiIgZmlsbD0iIzdjNWMzZiIvPgogIDxyZWN0IHg9IjgiIHk9IjE5IiB3aWR0aD0iNjYiIGhlaWdodD0iMiIgZmlsbD0iIzdjNWMzZiIvPgogIDxyZWN0IHg9IjQwIiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIyNiIgZmlsbD0iIzlhNzY1MiIvPgogIDxyZWN0IHg9IjgiIHk9IjE5IiB3aWR0aD0iNjYiIGhlaWdodD0iMSIgZmlsbD0iIzlhNzY1MiIvPgoKICA8IS0tIOaUgOWcqOeql+ahhuS4iueahOiXpCAtLT4KICA8cmVjdCB4PSIzIiB5PSI2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBmaWxsPSIjNGI4ZjVmIi8+CiAgPHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiIGZpbGw9IiMzZTdjNTIiLz4KICA8cmVjdCB4PSI0IiB5PSIxNCIgd2lkdGg9IjMiIGhlaWdodD0iMyIgZmlsbD0iIzVkYTA2YyIvPgogIDxyZWN0IHg9IjIiIHk9IjE4IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBmaWxsPSIjM2U3YzUyIi8+CiAgPHJlY3QgeD0iNCIgeT0iMjIiIHdpZHRoPSIyIiBoZWlnaHQ9IjUiIGZpbGw9IiMzZTdjNTIiLz4KCiAgPCEtLSDnqpflj7AgLS0+CiAgPHJlY3QgeD0iMiIgeT0iMzQiIHdpZHRoPSI4MCIgaGVpZ2h0PSIzIiBmaWxsPSIjOWM3ODU0Ii8+CiAgPHJlY3QgeD0iMiIgeT0iMzciIHdpZHRoPSI4MCIgaGVpZ2h0PSI0IiBmaWxsPSIjYjE4YzYzIi8+CiAgPHJlY3QgeD0iMiIgeT0iNDAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyIiBmaWxsPSIjNmI1MzNjIi8+CgogIDwhLS0g5pCq55O35p2v5LiO54Ot5rCUIC0tPgogIDxyZWN0IHg9IjU5IiB5PSIyOCIgd2lkdGg9IjkiIGhlaWdodD0iOCIgZmlsbD0iI2IwNGE0MCIvPgogIDxyZWN0IHg9IjU5IiB5PSIyOCIgd2lkdGg9IjkiIGhlaWdodD0iMSIgZmlsbD0iI2Q5OTI4NiIvPgogIDxyZWN0IHg9IjYwIiB5PSIzMCIgd2lkdGg9IjIiIGhlaWdodD0iNCIgZmlsbD0iI2M3NmE1ZCIvPgogIDxyZWN0IHg9IjY4IiB5PSIzMCIgd2lkdGg9IjIiIGhlaWdodD0iNCIgZmlsbD0iIzhmM2EzMyIvPgogIDxyZWN0IHg9IjcwIiB5PSIzMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzhmM2EzMyIvPgogIDxyZWN0IHg9IjcwIiB5PSIzMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzhmM2EzMyIvPgogIDxyZWN0IHg9IjYyIiB5PSIyNiIgd2lkdGg9IjIiIGhlaWdodD0iMSIgZmlsbD0iI2VlZjNmMiIvPgogIDxyZWN0IHg9IjYzIiB5PSIyNCIgd2lkdGg9IjEiIGhlaWdodD0iMiIgZmlsbD0iI2VlZjNmMiIvPgogIDxyZWN0IHg9IjY0IiB5PSIyMiIgd2lkdGg9IjIiIGhlaWdodD0iMSIgZmlsbD0iI2VlZjNmMiIvPgogIDxyZWN0IHg9IjY1IiB5PSIyMCIgd2lkdGg9IjEiIGhlaWdodD0iMiIgZmlsbD0iI2VlZjNmMiIvPgo8L3N2Zz4K', 168, 84, '窗台上的搪瓷杯与六月的雨')
+      : '<span class="retro-img is-missing" data-img="rain-window"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NCA0MiIgd2lkdGg9IjE2OCIgaGVpZ2h0PSI4NCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KICA8IS0tIOWOn+WIm+S9juWIhui+qOeOh+aPkueUu++8muWFreaciOeahOmbqOS4jueql+WPsCAtLT4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iODQiIGhlaWdodD0iNDIiIGZpbGw9IiNlN2RjYzUiLz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iODAiIGhlaWdodD0iMSIgZmlsbD0iI2YzZWNkYyIvPgogIDxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjZDhjYmIxIi8+CiAgPHJlY3QgeD0iODAiIHk9IjQiIHdpZHRoPSIyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjZDhjYmIxIi8+CgogIDwhLS0g56qX5aSW5aSp56m6IC0tPgogIDxyZWN0IHg9IjgiIHk9IjYiIHdpZHRoPSI2NiIgaGVpZ2h0PSIyNiIgZmlsbD0iI2E5YzdkNiIvPgogIDxyZWN0IHg9IjgiIHk9IjYiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0IiBmaWxsPSIjYmRkN2UyIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjkiIHdpZHRoPSIxOCIgaGVpZ2h0PSIyIiBmaWxsPSIjZDdlN2VkIi8+CiAgPHJlY3QgeD0iNDYiIHk9IjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyIiBmaWxsPSIjZDdlN2VkIi8+CiAgPHJlY3QgeD0iNTAiIHk9IjciIHdpZHRoPSI4IiBoZWlnaHQ9IjEiIGZpbGw9IiNlNWYwZjQiLz4KCiAgPCEtLSDov5zlpITmiL/lsYsgLS0+CiAgPHJlY3QgeD0iMTAiIHk9IjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMyIgZmlsbD0iIzVmN2M4OSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxNSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjIiIGZpbGw9IiM1ZjdjODkiLz4KICA8cmVjdCB4PSIxNCIgeT0iMjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4IiBmaWxsPSIjOTNhYWI1Ii8+CiAgPHJlY3QgeD0iMTciIHk9IjIyIiB3aWR0aD0iNCIgaGVpZ2h0PSIzIiBmaWxsPSIjZWRkY2EwIi8+CiAgPHJlY3QgeD0iMjUiIHk9IjIyIiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBmaWxsPSIjZWRkY2EwIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjI4IiB3aWR0aD0iMjIiIGhlaWdodD0iMyIgZmlsbD0iIzZmOGI3MyIvPgoKICA8IS0tIOagkSAtLT4KICA8cmVjdCB4PSI1OCIgeT0iMjMiIHdpZHRoPSIzIiBoZWlnaHQ9IjkiIGZpbGw9IiM2MDRhMzYiLz4KICA8cmVjdCB4PSI1NCIgeT0iMTEiIHdpZHRoPSIxNCIgaGVpZ2h0PSI0IiBmaWxsPSIjNGQ3YjU1Ii8+CiAgPHJlY3QgeD0iNTAiIHk9IjE0IiB3aWR0aD0iMjIiIGhlaWdodD0iNiIgZmlsbD0iIzRkN2I1NSIvPgogIDxyZWN0IHg9IjUyIiB5PSIyMCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjQiIGZpbGw9IiM0ZDdiNTUiLz4KICA8cmVjdCB4PSI1NiIgeT0iMTIiIHdpZHRoPSI4IiBoZWlnaHQ9IjMiIGZpbGw9IiM2YjlhNmMiLz4KICA8cmVjdCB4PSI1MiIgeT0iMTYiIHdpZHRoPSIxMCIgaGVpZ2h0PSI0IiBmaWxsPSIjNmI5YTZjIi8+CiAgPHJlY3QgeD0iNjQiIHk9IjE4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzIiBmaWxsPSIjM2Y2ODQ5Ii8+CiAgPHJlY3QgeD0iNDgiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSI0IiBmaWxsPSIjNWY4YTY4Ii8+CiAgPHJlY3QgeD0iNjYiIHk9IjIzIiB3aWR0aD0iNiIgaGVpZ2h0PSI0IiBmaWxsPSIjNWY4YTY4Ii8+CgogIDwhLS0g6Zuo5LidIC0tPgogIDxnIGZpbGw9IiNlOGYzZjciPgogICAgPHJlY3QgeD0iMTIiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+CiAgICA8cmVjdCB4PSIyMiIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjMiLz4KICAgIDxyZWN0IHg9IjI4IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+CiAgICA8cmVjdCB4PSIzNSIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjQiLz4KICAgIDxyZWN0IHg9IjQ3IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMyIvPgogICAgPHJlY3QgeD0iNDQiIHk9IjIyIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+CiAgICA8cmVjdCB4PSIzNCIgeT0iMjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjQiLz4KICAgIDxyZWN0IHg9IjIwIiB5PSIyNiIgd2lkdGg9IjEiIGhlaWdodD0iMyIvPgogICAgPHJlY3QgeD0iNTYiIHk9IjIzIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+CiAgPC9nPgoKICA8IS0tIOeOu+eSg+S4iueahOawtOePoCAtLT4KICA8ZyBmaWxsPSIjZTlmNWY5Ij4KICAgIDxyZWN0IHg9IjE2IiB5PSIyMiIgd2lkdGg9IjEiIGhlaWdodD0iMiIvPgogICAgPHJlY3QgeD0iMzAiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIyIi8+CiAgICA8cmVjdCB4PSIzNyIgeT0iMjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjIiLz4KICAgIDxyZWN0IHg9IjgiIHk9IjE2IiB3aWR0aD0iMSIgaGVpZ2h0PSIyIi8+CiAgICA8cmVjdCB4PSI3MCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjIiLz4KICA8L2c+CgogIDwhLS0g56qX5qGGIC0tPgogIDxyZWN0IHg9IjUiIHk9IjMiIHdpZHRoPSI3MiIgaGVpZ2h0PSIzIiBmaWxsPSIjN2M1YzNmIi8+CiAgPHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjMiIGhlaWdodD0iMzIiIGZpbGw9IiM3YzVjM2YiLz4KICA8cmVjdCB4PSI3NCIgeT0iMyIgd2lkdGg9IjMiIGhlaWdodD0iMzIiIGZpbGw9IiM3YzVjM2YiLz4KICA8cmVjdCB4PSI1IiB5PSIzMiIgd2lkdGg9IjcyIiBoZWlnaHQ9IjMiIGZpbGw9IiM3YzVjM2YiLz4KICA8cmVjdCB4PSI2IiB5PSI0IiB3aWR0aD0iNzAiIGhlaWdodD0iMSIgZmlsbD0iI2ExN2Q1OSIvPgogIDxyZWN0IHg9IjM5IiB5PSI2IiB3aWR0aD0iMyIgaGVpZ2h0PSIyNiIgZmlsbD0iIzdjNWMzZiIvPgogIDxyZWN0IHg9IjgiIHk9IjE5IiB3aWR0aD0iNjYiIGhlaWdodD0iMiIgZmlsbD0iIzdjNWMzZiIvPgogIDxyZWN0IHg9IjQwIiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIyNiIgZmlsbD0iIzlhNzY1MiIvPgogIDxyZWN0IHg9IjgiIHk9IjE5IiB3aWR0aD0iNjYiIGhlaWdodD0iMSIgZmlsbD0iIzlhNzY1MiIvPgoKICA8IS0tIOaUgOWcqOeql+ahhuS4iueahOiXpCAtLT4KICA8cmVjdCB4PSIzIiB5PSI2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBmaWxsPSIjNGI4ZjVmIi8+CiAgPHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiIGZpbGw9IiMzZTdjNTIiLz4KICA8cmVjdCB4PSI0IiB5PSIxNCIgd2lkdGg9IjMiIGhlaWdodD0iMyIgZmlsbD0iIzVkYTA2YyIvPgogIDxyZWN0IHg9IjIiIHk9IjE4IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIiBmaWxsPSIjM2U3YzUyIi8+CiAgPHJlY3QgeD0iNCIgeT0iMjIiIHdpZHRoPSIyIiBoZWlnaHQ9IjUiIGZpbGw9IiMzZTdjNTIiLz4KCiAgPCEtLSDnqpflj7AgLS0+CiAgPHJlY3QgeD0iMiIgeT0iMzQiIHdpZHRoPSI4MCIgaGVpZ2h0PSIzIiBmaWxsPSIjOWM3ODU0Ii8+CiAgPHJlY3QgeD0iMiIgeT0iMzciIHdpZHRoPSI4MCIgaGVpZ2h0PSI0IiBmaWxsPSIjYjE4YzYzIi8+CiAgPHJlY3QgeD0iMiIgeT0iNDAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyIiBmaWxsPSIjNmI1MzNjIi8+CgogIDwhLS0g5pCq55O35p2v5LiO54Ot5rCUIC0tPgogIDxyZWN0IHg9IjU5IiB5PSIyOCIgd2lkdGg9IjkiIGhlaWdodD0iOCIgZmlsbD0iI2IwNGE0MCIvPgogIDxyZWN0IHg9IjU5IiB5PSIyOCIgd2lkdGg9IjkiIGhlaWdodD0iMSIgZmlsbD0iI2Q5OTI4NiIvPgogIDxyZWN0IHg9IjYwIiB5PSIzMCIgd2lkdGg9IjIiIGhlaWdodD0iNCIgZmlsbD0iI2M3NmE1ZCIvPgogIDxyZWN0IHg9IjY4IiB5PSIzMCIgd2lkdGg9IjIiIGhlaWdodD0iNCIgZmlsbD0iIzhmM2EzMyIvPgogIDxyZWN0IHg9IjcwIiB5PSIzMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzhmM2EzMyIvPgogIDxyZWN0IHg9IjcwIiB5PSIzMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzhmM2EzMyIvPgogIDxyZWN0IHg9IjYyIiB5PSIyNiIgd2lkdGg9IjIiIGhlaWdodD0iMSIgZmlsbD0iI2VlZjNmMiIvPgogIDxyZWN0IHg9IjYzIiB5PSIyNCIgd2lkdGg9IjEiIGhlaWdodD0iMiIgZmlsbD0iI2VlZjNmMiIvPgogIDxyZWN0IHg9IjY0IiB5PSIyMiIgd2lkdGg9IjIiIGhlaWdodD0iMSIgZmlsbD0iI2VlZjNmMiIvPgogIDxyZWN0IHg9IjY1IiB5PSIyMCIgd2lkdGg9IjEiIGhlaWdodD0iMiIgZmlsbD0iI2VlZjNmMiIvPgo8L3N2Zz4K" width="168" height="84" alt="窗台上的搪瓷杯与六月的雨"><span class="img-alt">图片已从镜像中丢失</span></span>';
+    var logText = level === 0
+      ? '<p><strong>2003-06-19</strong>　本站镜像同步完成。同步时发现：站长资料缺失，文章顺序错乱，留言本似乎还在更新。</p>' +
+        '<p><strong>2003-06-17</strong>　把首页重新排了一下。原来那张太大的背景图太占地方，换成了现在这张窗台的小画。</p>' +
+        '<p><strong>2003-06-10</strong>　清理了几个打不开的友情链接，新增“小城气象站”。</p>'
+      : (level === 1
+        ? '<p><strong>2003-06-19</strong>　你刷新了一次。软件下载和关于本站已经无法访问。</p>' +
+          '<p><strong>2003-06-19</strong>　本站镜像仍在同步中。请不要频繁刷新。</p>'
+        : '<p><strong>2003-06-19</strong>　你已经刷新了 ' + mirrorRefreshes() + ' 次。</p>' +
+          '<p><strong>2003-06-19</strong>　阿藤的“今天”正在被覆盖。</p>' +
+          '<p><strong>2003-06-19</strong>　留言本里还有最后一条留言。</p>');
+
+    var main = '' +
+      '<div class="welcome mirror-welcome">' +
+        '<div class="welcome-title">' + titles[level] + '</div>' +
+        '<p>' + leads[level] + '</p>' +
+        '<div class="welcome-meta">' + metas[level] + ' &nbsp;|&nbsp; 建站第 806 天 &nbsp;|&nbsp; 今日：小雨</div>' +
+      '</div>' +
+      (level >= 2 ? '<p class="mirror-whisper">（这句话在上一版里不是这样写的。）</p>' : '') +
+      K.box('最近更新（顺序已打乱）', '<ul class="news-list">' + news + '</ul>') +
+      K.box('本期推荐',
+        '<div class="feature">' +
+          '<figure class="feature-fig">' + featureImg + '</figure>' +
+          '<div class="feature-text">' +
+            '<div class="feature-title"><a href="' + MIRROR + '/diary.html" data-nav="/diary.html">六月的雨，和下不完的午后</a></div>' +
+            '<p>' + featureText + '</p>' +
+            '<p class="more"><a href="' + MIRROR + '/diary.html" data-nav="/diary.html">阅读全文 &gt;&gt;</a></p>' +
+          '</div>' +
+        '</div>'
+      ) +
+      K.box('小站日志', logText);
+
+    var side = mirrorNoticeHTML() +
+      K.box('镜像状态',
+        '<ul class="kv-list">' +
+          '<li><span class="kv-k">同步时间</span><span class="kv-v">2003-06-19 00:00</span></li>' +
+          '<li><span class="kv-k">站长资料</span><span class="kv-v">缺失</span></li>' +
+          '<li><span class="kv-k">文章顺序</span><span class="kv-v">已打乱</span></li>' +
+          '<li><span class="kv-k">刷新次数</span><span class="kv-v">' + mirrorRefreshes() + ' 次</span></li>' +
+          '<li><span class="kv-k">访问计数</span><span class="kv-v">013380</span></li>' +
+        '</ul>'
+      ) +
+      K.box('友情链接（副本）',
+        '<ul class="side-links">' +
+          '<li><a href="' + MIRROR + '/diary.html" data-nav="/diary.html">心情随笔</a></li>' +
+          '<li><a href="' + MIRROR + '/guestbook.html" data-nav="/guestbook.html">留言本</a></li>' +
+          '<li><a href="' + WEATHER + '/" data-external="1">小城气象站</a></li>' +
+        '</ul>'
+      );
+
+    return mirrorPage({ activeId: 'home', main: main, side: side });
+  }
+
+  function renderMirrorDiary() {
+    if (!isAtLeast('MIRROR')) return renderMirrorLocked();
+    var level = mirrorLevel();
+    var draftTexts = [
+      '这是一篇还没有写下的草稿。日期却已经是明天了。\n\n阿藤不在。留言本里还有人在等。',
+      '你已经在镜像里刷新了 1 次。每一次刷新，这里都会变得更接近明天。\n\n不要相信这一页上的时间。',
+      '你刷新了 ' + mirrorRefreshes() + ' 次。阿藤的随笔里已经没有“今天”这个词了。\n\n你还在看，说明你还没有回答她。',
+      '别再刷新了。你每刷新一次，我就少记得一点他的事。\n\n去留言本，把最后一条留言答完。'
+    ];
+    var rainExtra = level >= 2 ? '\n\n（这一段是后来补上的。你之前读到的版本不是这样的。）' : '';
+    var articleData = [
+      { id: 'm-draft', title: '无标题（草稿）', meta: '2003年6月19日 星期四　雨　作者：——', date: '2003-06-19', text: draftTexts[level] },
+      { id: 'm-0615', title: '梅雨天的午后', meta: '2003年6月15日 星期日　雨　作者：阿藤', date: '2003-06-15',
+        text: '雨从早上一直下到傍晚。屋檐下的水线细细的，落在窗台的铁皮上，发出很轻的声响。我泡了一杯茶，把旧唱片翻出来听。唱针落下去的时候，屋里忽然显得更安静了。\n\n下午整理书桌，翻出高中时的笔记本。里面夹着一张已经褪色的电影票，字迹看不清了，只记得那天也下着雨。\n\n回来的时候路灯已经亮了，积水里映着一小片橘黄色的光。只是那光里没有我的影子。' + rainExtra },
+      { id: 'm-0502', title: '五月的第一场电影', meta: '2003年5月2日 星期五　多云　作者：阿藤', date: '2003-05-02',
+        text: '放假第一天，去街角的电影院看了一场老片子。影院里人不多，前排坐着一对头发花白的老夫妻，看到好笑的地方，两个人一起轻轻地笑。\n\n散场出来，天还没有黑。路边的小摊在卖栀子花，五毛钱一小把。' + (level >= 2 ? '\n\n可是五月二日，离现在明明还有很久，或者已经过去很久了。' : '') },
+      { id: 'm-0530', title: '阳台上的风铃', meta: '2003年5月30日 星期五　晴　作者：阿藤', date: '2003-05-30',
+        text: level >= 2
+          ? '风铃还在响。可阳台上的栏杆已经锈住了，像是很多年没有人来过。\n\n楼下没有路灯，也没有梧桐叶的影子。'
+          : '前几天收拾旧物，翻出一串玻璃风铃，是很多年前去海边玩的时候带回来的。擦干净以后挂在阳台上，风一吹，声音很脆，像有人在很远的地方敲了一下杯子。\n\n晚上坐在阳台上乘凉，楼下的路灯把梧桐叶的影子投在墙上，一晃一晃的。' }
+    ];
+    var articles = articleData.map(function (a) {
+      return '<article class="article" id="' + a.id + '">' +
+        '<h2 class="article-hd">' + esc(a.title) + '</h2>' +
+        '<div class="article-meta">' + esc(a.meta) + '</div>' +
+        a.text.split('\n\n').map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+        '<p class="article-sign">' + (a.id === 'm-draft' ? '—— 不知道该署名给谁' : '—— 阿藤') + '</p>' +
+        '</article>';
+    }).join('');
+    var main = '' +
+      '<p class="mirror-whisper">本页内容同步自 2003-06-19 00:00 的缓存。文章顺序可能与原站不同。</p>' +
+      K.box('镜像中的随笔', articles);
+    var side = mirrorNoticeHTML() +
+      K.box('镜像状态', '<ul class="kv-list"><li><span class="kv-k">镜像状态</span><span class="kv-v">已打乱</span></li><li><span class="kv-k">刷新次数</span><span class="kv-v">' + mirrorRefreshes() + ' 次</span></li><li><span class="kv-k">最后一条留言</span><span class="kv-v"><a href="' + MIRROR + '/guestbook.html" data-nav="/guestbook.html">去留言本</a></span></li></ul>');
+    return mirrorPage({ activeId: 'diary', main: main, side: side });
+  }
+
+  function renderMirrorGone(kind) {
+    var level = mirrorLevel();
+    var label = kind === 'about' ? '关于本站' : '软件下载';
+    var main = '' +
+      '<div class="notfound-box mirror-gone-box">' +
+        '<div class="notfound-main">' +
+          '<div class="notfound-title">404 - 这一页已经不在镜像里了</div>' +
+          '<p class="notfound-text">“' + label + '”在 2003-06-19 00:00 的同步中没有被保存下来。你刷新了 ' + mirrorRefreshes() + ' 次，它就消失得越快。</p>' +
+          '<div class="notfound-url">' + esc(kind === 'about' ? MIRROR + '/about.html' : MIRROR + '/download.html') + '</div>' +
+          '<ul class="notfound-links">' +
+            '<li><a href="' + MIRROR + '/" data-nav="/">返回镜像首页</a></li>' +
+            '<li><a href="' + MIRROR + '/guestbook.html" data-nav="/guestbook.html">去镜像留言本看看</a></li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+    var side = mirrorNoticeHTML();
+    return mirrorPage({ activeId: kind, main: main, side: side });
+  }
+
+  function renderMirrorAbout() {
+    if (!isAtLeast('MIRROR')) return renderMirrorLocked();
+    if (mirrorLevel() >= 1) return renderMirrorGone('about');
+    var main = '' +
+      '<div class="page-heading"><h1>关于本站</h1><div class="crumb"><a href="' + MIRROR + '/" data-nav="/">青藤小站（镜像）</a> &gt; 关于本站</div></div>' +
+      K.box('小站的故事',
+        '<div class="about-text">' +
+          '<p>青藤小站建于 2001 年 4 月 3 日，最开始只是学校机房里的一个练习页面，只有一张欢迎图片和一行“你好，欢迎光临”。</p>' +
+          '<p>“青藤”这个名字，来自我家阳台上的那盆常春藤。</p>' +
+        '</div>'
+      ) +
+      K.box('关于站长',
+        '<div class="about-text mirror-missing-block">' +
+          '<p><strong>（这一栏原本应该是站长的介绍。镜像同步时，这一段丢失了。）</strong></p>' +
+          '<p class="mirror-whisper">最后修改者：——　最后修改时间：2003-06-19 00:00</p>' +
+        '</div>'
+      ) +
+      K.box('本站声明',
+        '<div class="about-text"><p>本站为个人非商业站点。本站点的一切内容已同步至镜像副本，原站资料不再可用。</p></div>'
+      );
+    var side = mirrorNoticeHTML();
+    return mirrorPage({ activeId: 'about', main: main, side: side });
+  }
+
+  function renderMirrorDownloads() {
+    if (!isAtLeast('MIRROR')) return renderMirrorLocked();
+    if (mirrorLevel() >= 1) return renderMirrorGone('downloads');
+    var rows = [
+      ['小闹钟 MiniClock', '1.2', '286 KB', '2003-06-08'],
+      ['桌面便签 PaperNote', '0.9', '412 KB', '2003-05-21'],
+      ['五笔字根练习', '2.0', '1.2 MB', '2003-04-17'],
+      ['网页备份工具 Archive 0.9', '0.9', '64 KB', '2003-06-19']
+    ].map(function (r) {
+      return '<tr><td><span class="soft-name"><svg aria-hidden="true"><use href="#i-floppy"/></svg>' + esc(r[0]) + '</span></td>' +
+        '<td class="num">' + r[1] + '</td><td class="num">' + r[2] + '</td><td class="num">' + r[3] + '</td>' +
+        '<td><span class="dl-done">镜像中已移除</span></td></tr>';
+    }).join('');
+    var main = K.box('全部软件（镜像）',
+      '<div class="table-scroll"><table class="soft-table"><thead><tr><th>软件名称</th><th>版本</th><th>大小</th><th>更新日期</th><th>下载</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="dl-note">镜像副本中的下载链接已全部失效。你刷新一次之后，这一页也会消失。</p>');
+    var side = mirrorNoticeHTML();
+    return mirrorPage({ activeId: 'downloads', main: main, side: side });
+  }
+
+  function mirrorGuestEntries() {
+    var level = mirrorLevel();
+    var entries = [];
+    entries.push({ name: '阿藤', time: '2003-06-18 20:05', text: level === 0 ? '你来了。我还在。' : '你来了。刚才不是已经看过这一页了吗？' });
+    entries.push({ name: '小北', time: '2003-06-18 20:06', text: '阿藤，你的新页面很好看。', reply: '谢谢。不过现在在看这一页的，不是小北你吧？' });
+    entries.push({ name: '月月', time: '2003-06-18 20:07', text: '第一次来，先收藏了。', reply: '别收藏这一页。它不是今天的那一页。' });
+    entries.push({ name: '老唐', time: '2003-06-18 20:08', text: '链接已经做好啦，常来往。', reply: '老唐，你那边是不是也多了一条 0619 的观测记录？' });
+    if (level >= 1) entries.push({ name: '（没有署名）', time: '2003-06-18 20:10', text: '你已经刷新了 1 次。', reply: '' });
+    if (level >= 2) entries.push({ name: '小北', time: '2003-06-19 00:00', text: '你怎么又回来了？', reply: '' });
+    if (level >= 3) entries.push({ name: '阿藤', time: '2003-06-19 00:00', text: '我不在了。别刷新了。', reply: '' });
+    else entries.push({ name: '（没有署名）', time: '2003-06-19 00:00', text: '别看了，他听不见。', reply: '' });
+    return entries.map(function (e) {
+      return '<li class="gb-entry mirror-entry">' +
+        '<div class="gb-entry-hd"><span class="gb-name">' + esc(e.name) + '</span><span class="gb-time">' + esc(e.time) + '</span></div>' +
+        '<p class="gb-text">' + esc(e.text) + '</p>' +
+        (e.reply ? '<div class="gb-reply"><span class="gb-reply-tag">阿藤回复：</span>' + esc(e.reply) + '</div>' : '') +
+        '</li>';
+    }).join('');
+  }
+
+  function finalPanelHTML() {
+    var remain = QT.Clock ? QT.Clock.formatDuration(QT.Clock.remainingToMidnight()) : '03:57:00';
+    return '' +
+      '<div class="final-panel" id="final-panel">' +
+        '<div class="final-backup">' +
+          '<div class="final-backup-hd">来自 2003-06-19 00:00 的备份</div>' +
+          '<p>站点将在 <strong>2003 年 6 月 19 日 00:00</strong> 断开连接。备份中没有任何新文章，只有留言本里的最后一条留言。</p>' +
+          '<p class="final-countdown-line">镜像距离断开连接：<strong class="mirror-countdown">' + remain + '</strong></p>' +
+        '</div>' +
+        '<div class="final-last" id="gb-final">' +
+          '<div class="final-last-hd"><span>最后一条留言</span><span class="gb-time">2003-06-19 00:00</span></div>' +
+          '<p class="final-last-text">“如果你能看到这条留言，请告诉我现在还是十八号。”</p>' +
+          '<p class="final-last-note">——这条留言没有预言任何事。它只是在等人回答。</p>' +
+        '</div>' +
+        '<form class="final-form" id="reply-form" data-form-action="final-verify" action="#" autocomplete="off" novalidate>' +
+          '<p class="final-form-hd">回答这条留言</p>' +
+          '<div class="final-row">' +
+            '<label class="final-label" for="final-date">今天是：</label>' +
+            '<input class="retro-input final-input" id="final-date" name="date" type="text" maxlength="24" placeholder="例如 2003-06-18" autocomplete="off" inputmode="text">' +
+          '</div>' +
+          '<div class="final-row">' +
+            '<label class="final-label" for="final-answer">档案编号，或者你想说的那句话：</label>' +
+            '<input class="retro-input final-input" id="final-answer" name="answer" type="text" maxlength="40" placeholder="例如 0619 或 现在还是十八号" autocomplete="off">' +
+          '</div>' +
+          '<div class="final-actions">' +
+            '<button type="submit" class="retro-btn is-primary">请告诉我</button>' +
+            '<span class="final-hint">用你一路找到的证据回答。</span>' +
+          '</div>' +
+          '<p class="final-feedback" id="final-feedback" role="status" aria-live="polite"></p>' +
+        '</form>' +
+      '</div>';
+  }
+
+  function renderMirrorGuestbook() {
+    if (!isAtLeast('MIRROR')) return renderMirrorLocked();
+    var finalStage = isAtLeast('FINALE');
+    // FINALE 阶段由 ch5-mirror-guestbook 节拍自动触发 rerender，这里直接根据阶段渲染
+    var backSoon = '';
+    if (!finalStage) {
+      // stage === MIRROR：正常显示留言列表与折叠的最后留言（将由节拍推进并重绘）
+      backSoon = '' +
+        '<div class="gb-final-teaser" id="gb-final">' +
+          '<div class="gb-entry-hd"><span class="gb-name">（没有署名）<span class="gb-badge gb-badge-future">来自明天</span></span><span class="gb-time">2003-06-19 00:00</span></div>' +
+          '<p class="gb-text">“如果你能看到这条留言，请告诉我现在还是十八号。”</p>' +
+        '</div>';
+    }
+    var main = '' +
+      (finalStage ? finalPanelHTML() : '') +
+      K.box(finalStage ? '镜像留言本 · 全部留言' : '镜像留言本',
+        '<p class="mirror-whisper">镜像里的回复好像认识你。不要留下真实姓名、电话或住址。</p>' +
+        '<ul class="gb-list mirror-gb-list">' + mirrorGuestEntries() + '</ul>' +
+        (finalStage ? '' : backSoon)
+      );
+    var side = mirrorNoticeHTML() +
+      K.box('镜像状态', '<ul class="kv-list"><li><span class="kv-k">刷新次数</span><span class="kv-v">' + mirrorRefreshes() + ' 次</span></li><li><span class="kv-k">状态</span><span class="kv-v">' + (finalStage ? '等待回答' : '同步中') + '</span></li></ul>');
+    return mirrorPage({ activeId: 'guestbook', main: main, side: side });
+  }
+
+  function renderMirrorMissing(ctx) {
+    if (!isAtLeast('MIRROR')) return renderMirrorLocked();
+    var main = '' +
+      '<div class="notfound-box">' +
+        '<div class="notfound-main">' +
+          '<div class="notfound-title">404 - 页面已从镜像中消失</div>' +
+          '<p class="notfound-text">这一页没有出现在 2003-06-19 00:00 的镜像同步里。也许它原本就不该那么早被打开。</p>' +
+          '<div class="notfound-url">' + esc(ctx && ctx.url ? ctx.url : '') + '</div>' +
+          '<ul class="notfound-links">' +
+            '<li><a href="' + MIRROR + '/" data-nav="/">返回镜像首页</a></li>' +
+            '<li><a href="' + MIRROR + '/guestbook.html" data-nav="/guestbook.html">去镜像留言本</a></li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+    return mirrorPage({ activeId: '', main: main, side: mirrorNoticeHTML() });
+  }
+
+  /* ======================================================================
+     隐藏彩蛋页面（地址栏输入真实域名）
+     ====================================================================== */
+
+  function renderEgg() {
+    return '' +
+      '<div class="egg-page" role="document">' +
+        '<div class="egg-top">' +
+          '<div class="egg-badge">FOUND · 不属于 2003 年的地址</div>' +
+          '<h1 class="egg-title">你输入了一个 2003 年还不存在的域名</h1>' +
+          '<p class="egg-lead">这里没有青藤，也没有阿藤。只有一张留在旧电脑里的访客记录表。</p>' +
+        '</div>' +
+        '<table class="egg-table">' +
+          '<thead><tr><th>访客编号</th><th>来源时间</th><th>留言</th></tr></thead>' +
+          '<tbody>' +
+            '<tr><td>#0001</td><td>2003-06-18 20:03</td><td>正在读这句话的你。</td></tr>' +
+            '<tr><td>#0002</td><td>2026</td><td>“我把这台旧电脑留在这里，等一个愿意刷新的人。”</td></tr>' +
+            '<tr><td>#0003</td><td>——</td><td>一个把青藤小站做出来的人。</td></tr>' +
+          '</tbody>' +
+        '</table>' +
+        '<p>“roxymigurdia.xyz” 不属于 2003 年 6 月 18 日。它属于把这个故事放到网上的人。</p>' +
+        '<p>青藤小站 · 蓝帆浏览器 6.0 是一段原创的网页叙事作品：所有的页面、留言、软件与“小城气象站”都是虚构的，不收集任何真实个人信息。</p>' +
+        '<p class="egg-small">这个页面不在主线的任何提示里。你没有找到它，也不影响结局；既然找到了，就说明你比故事里的“你”多知道一点。</p>' +
+        '<div class="egg-links">' +
+          '<button type="button" class="retro-btn is-primary" data-action="egg-return">回到刚才的页面</button>' +
+          '<a href="' + SITE + '/" data-nav="/">回到青藤小站首页</a>' +
+        '</div>' +
+        '<p class="egg-foot">— 访客记录到此为止。时间仍在继续走动。 —</p>' +
+      '</div>';
+  }
+
+  /* ======================================================================
+     结局页
+     ====================================================================== */
+
+  function renderDisconnectedPage(ctx) {
+    var actual = Number(QT.State.get('counter', 13379)) || 13379;
+    var shownDigits = QT.util.padNumber(actual + 1, 7);
+    var clueCount = QT.GameState.clues().length;
+    var timeText = QT.Clock ? QT.Clock.formatTimeSec(QT.Clock.now()) : '20:20:00';
+    var dateText = QT.Clock ? QT.Clock.formatDateCN(QT.Clock.now()) : '2003年6月18日 星期三';
+    var elapsed = QT.Clock ? QT.Clock.elapsedText() : '00:00';
+    return '' +
+      '<div class="site ending-site">' +
+        '<div class="errpage ending-disconnect" role="document">' +
+          '<div class="errpage-top">' +
+            '<svg class="errpage-icon" aria-hidden="true"><use href="#i-error"/></svg>' +
+            '<div><h1>无法显示网页</h1>' +
+            '<p class="err-lead">与 www.qingteng.net 的连接已经中断。远端主机在 2003 年 6 月 19 日 00:00 停止了响应。</p></div>' +
+          '</div>' +
+          '<p>你最后看到的页面停留在 2003 年 6 月 18 日。之后的地址都打不开了。</p>' +
+          '<div class="errpage-tech">' +
+            '<strong>连接已中断</strong><br>' +
+            'Internet 区域 · 蓝帆浏览器 6.0<br>' +
+            '断开时间：2003-06-19 00:00（站点时间）<br>' +
+            '虚拟浏览用时：' + esc(elapsed) + '（' + esc(dateText) + '）' +
+          '</div>' +
+        '</div>' +
+        '<div class="ending-card">' +
+          '<div class="ending-kicker">结局 · 通关</div>' +
+          '<h2 class="ending-title">现在还是十八号</h2>' +
+          '<p class="ending-lead">你告诉了她：现在还是十八号。</p>' +
+          '<p>青藤小站留在了 6 月 18 日。留言本停在了最后一条留言，没有再多出明天。阿藤的随笔、软件下载和那盏窗台上的灯，都停在了雨声里。</p>' +
+          '<table class="ending-stats">' +
+            '<tr><th>发现线索</th><td>' + clueCount + ' / ' + CLAIM_ORDER.length + ' 条</td></tr>' +
+            '<tr><th>到达章节</th><td>' + esc(QT.GameState.stageLabel()) + '</td></tr>' +
+            '<tr><th>游戏内日期</th><td>' + esc(dateText) + '</td></tr>' +
+            '<tr><th>虚拟浏览用时</th><td>' + esc(elapsed) + '</td></tr>' +
+          '</table>' +
+          '<div class="ending-odd">' +
+            '<div class="ending-counter">您是本站第 <span class="counter-inline">' + shownDigits + '</span> 位访客</div>' +
+            '<p>计数自己多走了一格。多出来的那一位访客，时间是 2003-06-19 00:00。当前在线：1 人。</p>' +
+            '<p>而时间仍在继续走动：<strong id="ending-clock">' + esc(timeText) + '</strong></p>' +
+          '</div>' +
+          '<div class="ending-actions">' +
+            '<button type="button" class="retro-btn is-primary" data-action="restart-game">重新开始</button>' +
+            '<button type="button" class="retro-btn" data-action="open-recap">章节回顾</button>' +
+            '<button type="button" class="retro-btn" data-action="ending-home">回到桌面</button>' +
+          '</div>' +
+          '<p class="ending-thanks">谢谢你愿意刷新到最后。</p>' +
+        '</div>' +
+        '<div class="ending-foot">青藤小站 · 蓝帆浏览器 6.0 · 一段发生在 2003-06-18 20:03 的虚构故事</div>' +
+      '</div>';
+  }
+
+  /* ======================================================================
+     虚拟文件查看器：网页备份 Archive 0.9
+     ====================================================================== */
+
+  function archiveViewerHTML() {
+    return '' +
+      '<div class="archive-viewer" id="archive-viewer">' +
+        '<div class="arc-toolbar">' +
+          '<span class="arc-file">网页备份文件：<strong>qingteng_backup.arc</strong> <small>（由 Archive 0.9 生成，内含 2 份网页存档）</small></span>' +
+          '<button type="button" class="retro-btn arc-diff-btn" id="arc-diff-btn" aria-pressed="false">标出不同之处</button>' +
+        '</div>' +
+        '<div class="arc-panels">' +
+          '<section class="arc-panel">' +
+            '<div class="arc-panel-hd"><span class="arc-tag">存档 A</span><code>index_20030618.html</code><small>备份于 2003-06-18 20:03</small></div>' +
+            '<div class="arc-doc">' +
+              '<div class="arc-doc-title">青藤小站 · 首页</div>' +
+              '<p class="arc-line">您是本站第 <span class="arc-diff" data-diff="count">013379</span> 位访客</p>' +
+              '<div class="arc-notice">【站点公告】各位朋友：最近城里在修路，宽带线路也跟着不太稳定，如果打不开页面请稍后再试。</div>' +
+              '<p class="arc-line arc-diff" data-diff="holiday">端午节快到了，提前祝大家节日快乐！</p>' +
+              '<p class="arc-line">最后更新：<span class="arc-diff" data-diff="date">2003年6月17日</span></p>' +
+              '<p class="arc-line arc-diff" data-diff="stop">感谢大家一直以来的来访。</p>' +
+              '<div class="arc-foot-comment">&lt;!-- 页脚注释：观测档案编号 <strong>0619</strong> · 来源：小城气象站 --&gt;</div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="arc-panel">' +
+            '<div class="arc-panel-hd"><span class="arc-tag arc-tag-b">存档 B</span><code>index_20030619.html</code><small>备份于 2003-06-19 00:00</small></div>' +
+            '<div class="arc-doc">' +
+              '<div class="arc-doc-title">青藤小站 · 首页</div>' +
+              '<p class="arc-line">您是本站第 <span class="arc-diff" data-diff="count">013380</span> 位访客</p>' +
+              '<div class="arc-notice">【站点公告】各位朋友：最近城里在修路，宽带线路也跟着不太稳定，如果打不开页面请稍后再试。</div>' +
+              '<p class="arc-line arc-gap" data-diff="holiday">（这里缺少了一句话）</p>' +
+              '<p class="arc-line">最后更新：<span class="arc-diff" data-diff="date">2003年6月19日</span></p>' +
+              '<p class="arc-line arc-diff" data-diff="stop">本站将于今晚 0 时停止更新，感谢大家两年来的陪伴。</p>' +
+              '<div class="arc-foot-comment">&lt;!-- 页脚注释：观测档案编号 <strong>0619</strong> · 来源：小城气象站 --&gt;</div>' +
+            '</div>' +
+          '</section>' +
+        '</div>' +
+        '<p class="arc-hint">比对提示：试着找出两份存档里不一致的访客数字、消失的那句话，以及页脚注释里的四位数字。</p>' +
+      '</div>';
+  }
+
+  function openArchiveViewer(file) {
+    if (!file) return;
+    var firstOpen = !flag('archiveOpened');
+    setFlag('archiveOpened', true);
+    markEvent('archiveOpened');
+    addClue('archiveNumber');
+    if (stageName() === 'ARCHIVE') {
+      goStage('HISTORY');
+    }
+    if (QT.Sound) QT.Sound.play('floppy');
+    QT.Effects.pulse('dim', 380);
+    if (firstOpen) toast('已记下线索：观测档案编号 0619。');
+    QT.Dialog.show({
+      title: '网页备份查看器 - Archive 0.9',
+      icon: 'none',
+      xwide: true,
+      html: archiveViewerHTML(),
+      note: '这是游戏内的虚拟备份文件，不会读写你的真实电脑；单击“标出不同之处”可以高亮两份存档的差异。',
+      buttons: [{ label: '关闭并继续', value: true, primary: true, cancel: true }],
+      onMount: function (dialog) {
+        var btn = dialog.querySelector('#arc-diff-btn');
+        var viewer = dialog.querySelector('#archive-viewer');
+        if (btn && viewer) {
+          btn.addEventListener('click', function () {
+            var on = !viewer.classList.contains('show-diff');
+            viewer.classList.toggle('show-diff', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.textContent = on ? '隐藏标记' : '标出不同之处';
+          });
+        }
+      }
+    }).then(function () {
+      // 关闭后如果还没有看过历史记录，提示按钮会等待玩家自己发现
+      noteProgress();
+    });
+  }
+
+  /* ======================================================================
+     提示 / 线索相关动作与表单
+     ====================================================================== */
+
+  function normalizeLookupCode(raw) {
+    var text = String(raw || '').trim();
+    var digits = text.replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits === '0619' || digits === '619' || digits === '20030619') return '0619';
+    if (digits === '0618' || digits === '618' || digits === '20030618') return '0618';
+    if (digits.length === 4) return digits;
+    return digits;
+  }
+
+  function setWeatherMsg(text, isError) {
+    var el = document.getElementById('wx-msg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('is-error', !!isError);
+  }
+
+  QT.Actions.register('wx-lookup', function (payload) {
+    var form = payload.element;
+    var input = form.querySelector('#wx-code');
+    if (!input) return;
+    var code = normalizeLookupCode(input.value);
+    if (!code) {
+      setWeatherMsg('请先输入档案编号（四位数字，例如 0618）。', true);
+      input.focus();
+      return;
+    }
+    if (code === '0618') {
+      setWeatherMsg('');
+      QT.Router.navigate(WEATHER + '/observe/0618.html');
+      return;
+    }
+    if (code === '0619') {
+      if (!isAtLeast('HISTORY') || !flag('archiveOpened')) {
+        setWeatherMsg('编号 0619 的观测档案尚未归档。它属于明天（2003-06-19），要等观测完成后才会生成。', true);
+        if (QT.Sound) QT.Sound.play('warning');
+        QT.Effects.pulse('flicker', 300);
+        input.focus();
+        return;
+      }
+      setWeatherMsg('');
+      QT.Router.navigate(WEATHER + '/observe/0619.html');
+      return;
+    }
+    setWeatherMsg('没有找到编号为“' + input.value.trim() + '”的观测档案。公开目录中目前只收录到 2003-06-18。', true);
+    QT.Sound.play('warning');
+    input.focus();
+  });
+
+  QT.Actions.register('open-tomorrow', function () {
+    if (stageName() !== 'MESSAGE' && stageName() !== 'NORMAL') return;
+    if (flag('msgRead')) return;
+    setFlag('msgRead', true);
+    markEvent('msgRead');
+    addClue('tomorrowMessage');
+    QT.Sound.play('message');
+    QT.Effects.pulse('flicker', 420);
+    noteProgress();
+    if (QT.Router && QT.Router.rerender) QT.Router.rerender();
+    setTimeout(function () {
+      toast('这条留言的日期是 2003-06-19 20:03——明天。回首页看看访问计数，或刷新一下随笔。', 5200);
+    }, 200);
+  });
+
+  QT.Actions.register('archive-download', function () {
+    if (!isAtLeast('ARCHIVE')) return;
+    if (flag('archiveDownloaded') || QT.VFS.has('archive-file')) {
+      QT.Dialog.alert('这个文件已经保存在“我的文档”里了。\n\n文件名：qingteng_backup.arc', { title: '文件下载 - Archive 0.9', icon: 'info' });
+      return;
+    }
+    QT.Dialog.show({
+      title: '文件下载 - Archive 0.9',
+      icon: 'warning',
+      text: '是否保存此文件？\n\n文件名：Archive09.zip（保存后生成网页备份 qingteng_backup.arc）\n来源：未知（上传时间 2003-06-19 00:00）\n大小：64 KB\n\n该文件尚未通过数字签名验证，请谨慎打开。',
+      note: '这只是游戏内的虚拟下载，不会真的保存或执行任何程序。',
+      buttons: [
+        { label: '保存(S)', value: true, primary: true },
+        { label: '取消', value: false, cancel: true }
+      ],
+      cancelValue: false
+    }).then(function (save) {
+      if (!save) return;
+      if (flag('archiveDownloaded') || QT.VFS.has('archive-file')) return;
+      QT.VFS.addFile({
+        id: 'archive-file',
+        name: 'qingteng_backup.arc',
+        type: 'archive',
+        size: '64 KB',
+        desc: '网页备份工具 Archive 0.9 生成的虚拟备份文件，内含两份青藤小站首页存档。',
+        date: QT.Clock ? QT.Clock.formatStamp(QT.Clock.now()) : '2003-06-18 20:05'
+      });
+      setFlag('archiveDownloaded', true);
+      markEvent('archiveDownloaded');
+      addClue('archiveFile');
+      QT.Sound.play('floppy');
+      toast('已保存到『我的文档』：qingteng_backup.arc');
+      noteProgress();
+      if (QT.Router && QT.Router.rerender) QT.Router.rerender();
+    });
+  });
+
+  /**
+   * 宽松解析玩家填写的“今天”：
+   *   2003-06-18 / 2003/6/18 / 2003.6.18 / 2003年6月18日 / 2003年6月18号 / 20030618 /
+   *   03-6-18 / 6-18 / 6月18日 / 6/18 / 0618 / 18号 / 18日 / 今天 / 十八号
+   * 返回 { y: 年份或 null, m: 月, d: 日 }；无法识别时返回 null。
+   */
+  function parseDateAnswer(raw) {
+    var s = String(raw || '').trim().replace(/\s+/g, '');
+    if (!s) return null;
+    if (/^(今天|今日|现在|今晚)$/.test(s)) return { y: null, m: 6, d: 18 };
+    if (/^十[八8][日号]?$/.test(s)) return { y: null, m: 6, d: 18 };
+    if (/^十[九9][日号]?$/.test(s)) return { y: null, m: 6, d: 19 };
+    var cn = s
+      .replace(/[零〇]/g, '0').replace(/一/g, '1').replace(/二/g, '2').replace(/三/g, '3').replace(/四/g, '4')
+      .replace(/五/g, '5').replace(/六/g, '6').replace(/七/g, '7').replace(/八/g, '8').replace(/九/g, '9');
+    var m;
+    if ((m = cn.match(/(\d{4}|\d{2})[\-/.年](\d{1,2})[\-/.月](\d{1,2})[日号]?$/))) {
+      var y = Number(m[1]);
+      if (y < 100) y += 2000;
+      return { y: y, m: Number(m[2]), d: Number(m[3]) };
+    }
+    if ((m = cn.match(/^(\d{1,2})[\-/.月](\d{1,2})[日号]?$/))) {
+      return { y: null, m: Number(m[1]), d: Number(m[2]) };
+    }
+    if (/^\d{8}$/.test(cn)) return { y: Number(cn.slice(0, 4)), m: Number(cn.slice(4, 6)), d: Number(cn.slice(6, 8)) };
+    if (/^\d{4}$/.test(cn)) return { y: null, m: Number(cn.slice(0, 2)), d: Number(cn.slice(2, 4)) };
+    if ((m = cn.match(/^(\d{1,2})[日号]$/))) return { y: null, m: 6, d: Number(m[1]) };
+    return null;
+  }
+
+  function isDateAnswerToday(raw) {
+    var p = parseDateAnswer(raw);
+    return !!p && p.m === 6 && p.d === 18 && (p.y === null || p.y === 2003);
+  }
+
+  function isDateAnswerTomorrow(raw) {
+    var p = parseDateAnswer(raw);
+    if (!p) return false;
+    return p.m === 6 && p.d === 19 && (p.y === null || p.y === 2003);
+  }
+
+  function isPhraseAnswer(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return false;
+    var compact = s.replace(/\s+/g, '').replace(/[，。！？,.!?“”"'‘’]/g, '');
+    if (/0619|20030619|619/.test(compact) && compact.length <= 12) return true;
+    if (/现在还是十八号|现在还是18号|还是十八号|还是18号|今天还是十八号|今天是十八号|十八号|18号/.test(compact)) return true;
+    return false;
+  }
+
+  function handleFinalVerify(form) {
+    if (flag('finalAccepted')) {
+      if (flag('endingDone')) {
+        toast('故事已经结束了。');
+        return;
+      }
+      return;
+    }
+    var dateEl = form.querySelector('#final-date');
+    var answerEl = form.querySelector('#final-answer');
+    var feedback = form.querySelector('#final-feedback');
+    if (!dateEl || !answerEl) return;
+    var dateVal = dateEl.value.trim();
+    var answerVal = answerEl.value.trim();
+    var dateOk = isDateAnswerToday(dateVal);
+    var answerOk = isPhraseAnswer(answerVal);
+
+    function fail(msg, field) {
+      if (feedback) {
+        feedback.textContent = msg;
+        feedback.className = 'final-feedback is-error';
+      }
+      if (QT.Sound) QT.Sound.play('warning');
+      QT.Effects.pulse('flicker', 300);
+      if (field && field.focus) field.focus();
+      noteProgress();
+    }
+
+    if (!dateVal || !answerVal) {
+      fail('留言还在等一个完整的回答：请把日期和那句话（或档案编号）都填上。', !dateVal ? dateEl : answerEl);
+      return;
+    }
+    if (!dateOk) {
+      if (isDateAnswerTomorrow(dateVal)) {
+        fail('……那不是今天。今天是十八号。', dateEl);
+        QT.Sound.play('message');
+      } else {
+        fail('她问的是“现在”的日期。用你在这台旧电脑上看到的日期回答。', dateEl);
+      }
+      return;
+    }
+    if (!answerOk) {
+      fail('日期对了。再想想：档案编号，或者一句能让她安心的话。', answerEl);
+      return;
+    }
+
+    // 验证通过
+    setFlag('finalAccepted', true);
+    addClue('truth');
+    markEvent('finalVerified');
+    if (feedback) {
+      feedback.textContent = '……谢谢。';
+      feedback.className = 'final-feedback is-ok';
+    }
+    dateEl.disabled = true;
+    answerEl.disabled = true;
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    if (QT.Sound) QT.Sound.play('unlock');
+    QT.Effects.pulse('warm', 600);
+    noteProgress();
+    setTimeout(startEndingSequence, 900);
+  }
+
+  QT.Actions.register('final-verify', function (payload) {
+    handleFinalVerify(payload.element);
+  });
+
+  /* ======================================================================
+     结局流程
+     ====================================================================== */
+
+  function scheduleEndingFinish(delay) {
+    if (endingTimer) clearTimeout(endingTimer);
+    endingTimer = setTimeout(finishEnding, Math.max(600, Number(delay) || 3200));
+  }
+
+  function startEndingSequence() {
+    if (flag('endingDone')) return;
+    if (!flag('endingStarted')) setFlag('endingStarted', true);
+    QT.Router.navigate(SITE + '/', { duration: 420 });
+  }
+
+  function finishEnding() {
+    if (flag('endingDone')) return;
+    setFlag('endingDone', true);
+    QT.Story.setStage(STAGES.indexOf('COMPLETE'));
+    hintLevel = 0;
+    hideHintBubble();
+    if (QT.Sound) {
+      QT.Sound.play('disconnect');
+      if (QT.Sound.setAmbient) QT.Sound.setAmbient(0);
+    }
+    QT.Effects.pulse('dim', 900);
+    // 以最后一页「最后一次正常首页」为底，重新渲染成断线结局页
+    if (QT.Router && QT.Router.rerender) QT.Router.rerender();
+    emitter.emit('stage', { from: 'FINALE', to: 'COMPLETE' });
+  }
+
+  QT.Actions.register('restart-game', function () {
+    QT.Dialog.confirm('确定要重新开始游戏吗？\n\n当前章节进度、线索、虚拟文件和访问记录都会被清除，游戏内时间也会回到 2003 年 6 月 18 日 20:03。', {
+      title: '重新开始',
+      icon: 'question',
+      yesLabel: '重新开始',
+      noLabel: '取消'
+    }).then(function (yes) {
+      if (yes) restartGame();
+    });
+  });
+
+  QT.Actions.register('open-recap', function () {
+    openRecap();
+  });
+
+  QT.Actions.register('ending-home', function () {
+    if (QT.Shell && QT.Shell.minimize) QT.Shell.minimize();
+  });
+
+  QT.Actions.register('egg-return', function () {
+    var cur = QT.Router.current();
+    if (cur && cur.historyIndex > 0) {
+      QT.Router.back();
+    } else {
+      QT.Router.navigate(SITE + '/');
+    }
+  });
+
+  function openRecap() {
+    var currentIdx = stageIndex();
+    var clues = QT.GameState.clues();
+    var done = currentIdx >= STAGES.indexOf('COMPLETE');
+    var html = '<p>一路走来的章节与线索：</p><ol class="recap-list">';
+    STAGE_META.forEach(function (meta, i) {
+      var reached = done || i < currentIdx || (i === currentIdx);
+      if (i === STAGES.indexOf('COMPLETE')) reached = done;
+      html += '<li class="recap-item' + (reached ? ' is-reached' : ' is-locked') + '">' +
+        '<div class="recap-title">' + esc(meta.title) + (reached ? '' : '（未到达）') + '</div>' +
+        '<div class="recap-text">' + esc(reached ? meta.summary : '还没有走到这里。') + '</div>' +
+      '</li>';
+    });
+    html += '</ol>';
+    html += '<p class="recap-clue-head">已发现的线索（' + clues.length + ' / ' + CLAIM_ORDER.length + '）：</p><ul class="recap-clues">';
+    if (!clues.length) {
+      html += '<li class="recap-clue-empty">还没有记下任何线索。</li>';
+    } else {
+      clues.forEach(function (c) {
+        html += '<li><strong>' + esc(c.label) + '</strong>：' + esc(c.text) + '</li>';
+      });
+    }
+    html += '</ul>';
+    QT.Dialog.show({
+      title: '章节回顾',
+      icon: 'none',
+      xwide: true,
+      html: html,
+      buttons: [{ label: '关闭', value: null, primary: true, cancel: true }],
+      cancelValue: null
+    });
+  }
+
+  function restartGame() {
+    if (QT.Clock && QT.Clock.persistNow) QT.Clock.persistNow();
+    if (QT.Save && QT.Save.resetAll) {
+      QT.Save.resetAll();
+    } else {
+      QT.State.reset();
+      window.location.reload();
+    }
+  }
+
+  /* ======================================================================
+     历史记录
+     ====================================================================== */
+
+  function recordHistory(entry) {
+    var log = QT.GameState.historyLog().slice();
+    log.push({
+      url: entry.url,
+      title: entry.title,
+      pageId: entry.pageId,
+      time: QT.Clock ? QT.Clock.formatStamp(QT.Clock.now()) : '2003-06-18 20:04'
+    });
+    if (log.length > 40) log = log.slice(log.length - 40);
+    QT.State.set('history.log', log);
+  }
+
+  function historyEntries() {
+    var log = QT.GameState.historyLog();
+    var cur = QT.Router.current();
+    var curUrl = cur ? cur.url : '';
+    var items = log.slice().reverse().map(function (item) {
+      return {
+        url: item.url,
+        title: item.title,
+        time: item.time || '',
+        isCurrent: item.url === curUrl,
+        future: false
+      };
+    });
+    if (isAtLeast('HISTORY') && flag('archiveOpened')) {
+      items.unshift({
+        url: WEATHER + '/',
+        title: '小城气象站 - 首页',
+        time: '2003-06-19 00:02',
+        isCurrent: curUrl === WEATHER + '/',
+        future: true
+      });
+    }
+    return items;
+  }
+
+  function onHistoryOpened() {
+    if (!flag('viewedHistory')) {
+      setFlag('viewedHistory', true);
+      markEvent('viewedHistory');
+      noteProgress();
+    }
+  }
+
+  /* ======================================================================
+     路由钩子：加载提示、状态栏异常、镜像刷新
+     ====================================================================== */
+
+  function loadingHint(loc) {
+    if (!loc) return '';
+    if (loc.egg) return '正在解析一个不属于 2003 年的域名……';
+    if (loc.host === 'mirror.qingteng.net' && isAtLeast('MIRROR')) {
+      var lv = mirrorLevel();
+      if (lv >= 2) return '正在重新同步 2003-06-19 00:00 的缓存……（第 ' + mirrorRefreshes() + ' 次）';
+      return '正在连接镜像副本，请稍候……';
+    }
+    return '';
+  }
+
+  function statusForProgress(progress, loc, mode) {
+    if (!loc) return '';
+    if (loc.egg) {
+      if (progress < 40) return '正在解析域名 roxymigurdia.xyz...';
+      if (progress < 80) return '正在连接一个不该存在的站点...';
+      return '正在等待回应...';
+    }
+    if (loc.host === 'mirror.qingteng.net' && isAtLeast('MIRROR')) {
+      var lv = mirrorLevel();
+      if (mode === 'refresh' && progress < 35) return '正在刷新镜像页面...（第 ' + mirrorRefreshes() + ' 次）';
+      if (progress < 24) return '正在查找镜像站点 ' + loc.host + '...';
+      if (progress < 50) return '正在同步 2003-06-19 00:00 的缓存...';
+      if (progress < 80) return lv >= 2 ? '正在等待一个已经过去的明天...' : '正在打开镜像页面...';
+      return '正在等待 ' + loc.host + ' 的响应...';
+    }
+    return '';
+  }
+
+  /* ======================================================================
+     剧情节拍（幂等，由 main.js 在每次页面渲染后统一检查）
+     ====================================================================== */
+
+  function defineBeats() {
+    // 第一章：读随笔 → 第二章
+    QT.Story.defineBeat('ch1-read-diary', {
+      pageId: 'diary',
+      when: function () { return stageName() === 'NORMAL'; },
+      run: function () {
+        setFlag('diaryRead', true);
+        markEvent('diaryRead');
+        goStage('MESSAGE');
+        toast('阿藤在文末写道：今晚八点，有位访客约好来看留言本。', 4200);
+      }
+    });
+
+    // 第一章提前看留言本：只记标记，不推进
+    QT.Story.defineBeat('ch1-guestbook-early', {
+      pageId: 'guestbook',
+      when: function () { return stageName() === 'NORMAL'; },
+      run: function () {
+        setFlag('visitedGuestbookEarly', true);
+        toast('留言本和往常一样。也许该先看看阿藤最近写了什么。', 3600);
+      }
+    });
+
+    // 第二章：已读明天的留言后，刷新 / 再次打开随笔 → 出现补记 → 第三章
+    QT.Story.defineBeat('ch2-diary-changed', {
+      pageId: 'diary',
+      when: function () {
+        return stageName() === 'MESSAGE' && !!flag('msgRead') && !flag('diaryChangedSeen');
+      },
+      run: function () {
+        setFlag('diaryChangedSeen', true);
+        markEvent('diaryChangedSeen');
+        addClue('archiveTool');
+        goStage('ARCHIVE');
+        QT.Sound.play('message');
+        QT.Effects.pulse('dim', 420);
+        toast('《梅雨天的午后》多出了一段你之前没读过的补记。', 4200);
+      }
+    });
+
+    // 第四章：小城气象站档案 0619 → 第五章
+    QT.Story.defineBeat('ch4-weather-archive', {
+      pageId: 'wx-observe-0619',
+      when: function () {
+        return stageName() === 'HISTORY' && !!flag('archiveOpened');
+      },
+      run: function () {
+        setFlag('weatherSeen', true);
+        markEvent('weatherSeen');
+        addClue('weatherArchive');
+        addClue('mirrorAddress');
+        goStage('MIRROR');
+        QT.Sound.play('message');
+        QT.Effects.pulse('noise', 480);
+        toast('小城气象站的快照里，反复出现同一个镜像地址。', 4400);
+      }
+    });
+
+    // 第五章：第一次进入任意镜像页 → 时钟短暂异常
+    QT.Story.defineBeat('ch5-mirror-enter', {
+      when: function (ctx) {
+        return isAtLeast('MIRROR') && ctx && ctx.loc && ctx.loc.host === 'mirror.qingteng.net' && !flag('mirrorEntered');
+      },
+      run: function () {
+        setFlag('mirrorEntered', true);
+        markEvent('mirrorEntered');
+        QT.Clock.peekTomorrow(1700);
+        QT.Effects.pulse('flicker', 520);
+        QT.Sound.play('glitch');
+        toast('任务栏的时间跳到了 2003-06-19 00:00，又跳了回来。', 4200);
+      }
+    });
+
+    // 第五章：打开镜像留言本 → 最终章
+    QT.Story.defineBeat('ch5-mirror-guestbook', {
+      pageId: 'mirror-guestbook',
+      when: function () { return stageName() === 'MIRROR'; },
+      run: function () {
+        setFlag('mirrorGuestbookSeen', true);
+        markEvent('mirrorGuestbookSeen');
+        addClue('lastMessage');
+        goStage('FINALE');
+        QT.Sound.play('message');
+        QT.Effects.pulse('dim', 460);
+        toast('最后一条留言不是预言。它在等人回答。', 4400);
+        setTimeout(function () {
+          var cur = QT.Router.current();
+          if (cur && cur.page && cur.page.id === 'mirror-guestbook' && QT.Router.rerender) {
+            QT.Router.rerender();
+          }
+        }, 90);
+      }
+    });
+  }
+
+  /* ======================================================================
+     路由事件
+     ====================================================================== */
+
+  function onNavigate(info) {
+    try {
+      var cur = QT.Router.current();
+      if (!cur) return;
+      if (!cur.loc || cur.loc.egg) return;
+      if (info && (info.mode === 'navigate' || info.mode === 'initial')) {
+        recordHistory({ url: cur.url, title: cur.title, pageId: cur.page.id });
+      }
+      if (isAtLeast('NORMAL')) QT.State.set('lastUrl', cur.url);
+    } catch (err) {}
+  }
+
+  function onPageRendered(ctx) {
+    // 验证通过后：落在首页时倒计时断开连接
+    if (flag('finalAccepted') && !flag('endingDone') && ctx && ctx.loc && ctx.loc.host === 'www.qingteng.net' && ctx.page.id === 'home') {
+      scheduleEndingFinish(3200);
+    }
+    // 结局断线后仍保持时钟文本刷新
+  }
+
+  function onTick(payload) {
+    if (!payload || !payload.date) return;
+    var cd = document.querySelectorAll('.mirror-countdown');
+    if (cd && cd.length) {
+      var text = QT.Clock.formatDuration(payload.remaining);
+      for (var i = 0; i < cd.length; i++) cd[i].textContent = text;
+    }
+    var endingClock = document.getElementById('ending-clock');
+    if (endingClock) endingClock.textContent = QT.Clock.formatTimeSec(payload.date);
+  }
+
+  /* ======================================================================
+     页面注册
+     ====================================================================== */
+
+  function registerGamePages() {
+    QT.Pages.register('egg', {
+      title: '不该存在的地址 - 青藤小站',
+      canonicalPath: '/',
+      type: 'egg',
+      countView: false,
+      render: renderEgg
+    });
+
+    QT.Pages.register('wx-home', {
+      title: '小城气象站 - 首页',
+      hosts: ['weather.town.example'],
+      paths: ['/', '/index.html', '/index.htm'],
+      canonicalPath: '/',
+      type: 'station',
+      countView: false,
+      render: renderWeatherHome
+    });
+    QT.Pages.register('wx-observe-0618', {
+      title: '历史观测档案 0618 - 小城气象站',
+      hosts: ['weather.town.example'],
+      paths: ['/observe/0618.html', '/observe/0618', '/observe/20030618.html'],
+      canonicalPath: '/observe/0618.html',
+      type: 'station',
+      countView: false,
+      render: renderWeather0618
+    });
+    QT.Pages.register('wx-observe-0619', {
+      title: '历史观测档案 0619 - 小城气象站',
+      hosts: ['weather.town.example'],
+      paths: ['/observe/0619.html', '/observe/0619', '/observe/20030619.html'],
+      canonicalPath: '/observe/0619.html',
+      type: 'station',
+      countView: false,
+      render: renderWeather0619
+    });
+    QT.Pages.register('wx-not-found', {
+      title: '404 - 小城气象站',
+      type: 'error',
+      countView: false,
+      render: renderWeatherNotFound
+    });
+
+    QT.Pages.register('mirror-home', {
+      title: '青藤小站 - 首页',
+      hosts: ['mirror.qingteng.net'],
+      paths: ['/', '/index.html', '/index.htm'],
+      canonicalPath: '/',
+      type: 'mirror',
+      countView: false,
+      render: renderMirrorHome
+    });
+    QT.Pages.register('mirror-diary', {
+      title: '心情随笔 - 青藤小站',
+      hosts: ['mirror.qingteng.net'],
+      paths: ['/diary.html', '/diary.htm', '/diary'],
+      canonicalPath: '/diary.html',
+      type: 'mirror',
+      countView: false,
+      render: renderMirrorDiary
+    });
+    QT.Pages.register('mirror-downloads', {
+      title: '软件下载 - 青藤小站',
+      hosts: ['mirror.qingteng.net'],
+      paths: ['/download.html', '/download.htm', '/download', '/software.html'],
+      canonicalPath: '/download.html',
+      type: 'mirror',
+      countView: false,
+      render: renderMirrorDownloads
+    });
+    QT.Pages.register('mirror-guestbook', {
+      title: '留言本 - 青藤小站',
+      hosts: ['mirror.qingteng.net'],
+      paths: ['/guestbook.html', '/guestbook.htm', '/guestbook', '/gb.html'],
+      canonicalPath: '/guestbook.html',
+      type: 'mirror',
+      countView: false,
+      render: renderMirrorGuestbook,
+      onMount: function (ctx) {
+        var form = ctx.root.querySelector('#reply-form');
+        if (!form) return;
+        var dateInput = form.querySelector('#final-date');
+        var answerInput = form.querySelector('#final-answer');
+        if (dateInput) {
+          dateInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              if (answerInput) answerInput.focus();
+            }
+          });
+        }
+      }
+    });
+    QT.Pages.register('mirror-about', {
+      title: '关于本站 - 青藤小站',
+      hosts: ['mirror.qingteng.net'],
+      paths: ['/about.html', '/about.htm', '/about'],
+      canonicalPath: '/about.html',
+      type: 'mirror',
+      countView: false,
+      render: renderMirrorAbout
+    });
+    QT.Pages.register('mirror-not-found', {
+      title: '404 - 页面已从镜像中消失',
+      type: 'error',
+      countView: false,
+      render: renderMirrorMissing
+    });
+  }
+
+  /* ======================================================================
+     初始化
+     ====================================================================== */
+
+  function startUrl() {
+    var home = SITE + '/';
+    if (isEnded() || isEndingHome()) return home;
+    if (stageName() === 'NORMAL') return home;
+    var last = QT.State.get('lastUrl', '');
+    if (!last || typeof last !== 'string') return home;
+    try {
+      var loc = QT.Router.normalize(last);
+      if (!loc || !loc.site || loc.egg || !loc.page || loc.page.type === 'error' || loc.page.id === 'offline' || loc.page.id === 'not-found') return home;
+      return loc.url;
+    } catch (err) {
+      return home;
+    }
+  }
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+
+    // 注册剧情扩展页面（彩蛋、小城气象站、镜像站、镜像 404 等）
+    registerGamePages();
+
+    // 悬停/焦点提示 & 音效
+    bindHintUI();
+
+    // 时钟事件：倒计时与结局时钟
+    if (QT.Clock && QT.Clock.on) QT.Clock.on('tick', onTick);
+
+    // 虚拟文件打开器
+    QT.VFS.onOpenFile = function (file) {
+      if (file && file.id === 'archive-file') openArchiveViewer(file);
+    };
+
+    // 剧情节拍
+    defineBeats();
+
+    // 路由事件
+    QT.Router.on('navigate', onNavigate);
+    QT.Router.on('page:rendered', onPageRendered);
+
+    // 镜像站刷新：加载拦截器（增加轻微卡顿、处理刷新层级）
+    QT.Router.addLoadInterceptor(function (req) {
+      var loc = req.location;
+      if (!loc || loc.host !== 'mirror.qingteng.net') return null;
+      if (!isAtLeast('MIRROR')) return null;
+      if (req.mode === 'refresh') {
+        var next = mirrorRefreshes() + 1;
+        if (next > 6) next = 6;
+        setFlag('mirrorRefreshes', next);
+        if (next >= 2 && !flag('clockFrozen')) {
+          setFlag('clockFrozen', true);
+          QT.Clock.freeze(1200);
+          QT.Clock.peekTomorrow(2000);
+        }
+        if (next >= 2) return { delay: 160 + Math.min(4, next) * 160 };
+        return { delay: 120 };
+      }
+      if (mirrorRefreshes() >= 2) return { delay: 180 };
+      return null;
+    });
+
+    // 恢复进度轻提示
+    if (stageIndex() > 0 && stageName() !== 'COMPLETE') {
+      setTimeout(function () {
+        toast('已恢复上次的浏览进度。', 2400);
+      }, 1300);
+    }
+
+    // 上次在结局首页中途刷新：继续完成断线
+    if (flag('finalAccepted') && !flag('endingDone')) {
+      setTimeout(function () {
+        if (QT.Router.current()) scheduleEndingFinish(2600);
+      }, 1400);
+    }
+
+    startIdleNudges();
+  }
+
+  QT.Game = {
+    init: init,
+    startUrl: startUrl,
+    toast: toast,
+    showHint: showHint,
+    noteProgress: noteProgress,
+    openRecap: openRecap,
+    restart: restartGame,
+    historyEntries: historyEntries,
+    onHistoryOpened: onHistoryOpened,
+    loadingHint: loadingHint,
+    statusForProgress: statusForProgress,
+    mirrorLevel: mirrorLevel,
+    isEndingHome: isEndingHome,
+    isEnded: isEnded,
+    renderDisconnectedPage: renderDisconnectedPage,
+    on: function (event, handler) { return emitter.on(event, handler); }
+  };
+})();
+
 /* js/main.js */
 /* ==========================================================================
-   main.js · 启动入口：把外壳、路由、页面、对话框、音效与剧情接口串起来
-   首阶段不注册任何恐怖剧情或异常效果
+   main.js · 启动入口：把外壳、时钟、虚拟文件、路由、页面、音效与剧情串起来
    ========================================================================== */
 (function () {
   'use strict';
@@ -8544,10 +13134,17 @@ button {
   var INITIAL_LOADING_MS = 1000;
 
   function start() {
-    // 1. 先初始化桌面外壳，确保能接收到首次加载事件
+    // 1. 游戏时钟与虚拟文件系统（必须在渲染页面之前初始化）
+    if (QT.Clock && QT.Clock.init) QT.Clock.init();
+    if (QT.VFS && QT.VFS.init) QT.VFS.init();
+
+    // 2. 桌面外壳
     if (QT.Shell && QT.Shell.init) QT.Shell.init();
 
-    // 2. 每次页面渲染完成后，统一检查后续剧情注册的“剧情节拍”
+    // 3. 剧情引擎：注册页面、节拍、提示、加载拦截器
+    if (QT.Game && QT.Game.init) QT.Game.init();
+
+    // 4. 每次页面渲染完成后，统一检查“剧情节拍”
     QT.Router.on('page:rendered', function (ctx) {
       if (QT.Story && QT.Story.evaluate) {
         QT.Story.evaluate({
@@ -8560,22 +13157,26 @@ button {
       }
     });
 
-    // 3. 启动虚拟浏览器，进入青藤小站首页
+    // 5. 启动虚拟浏览器：有进度时恢复上次页面，否则进入青藤小站首页
+    var start = START_URL;
+    if (QT.Game && QT.Game.startUrl) {
+      var restored = QT.Game.startUrl();
+      if (restored) start = restored;
+    }
+    var initialDuration = start === START_URL ? INITIAL_LOADING_MS : 760;
+
     QT.Router.init({
-      startUrl: START_URL,
-      initialDuration: INITIAL_LOADING_MS
+      startUrl: start,
+      initialDuration: initialDuration
     });
 
     if (window.console && console.info) {
       console.info(
-        '%c蓝帆浏览器 6.0%c\n游戏内调试接口已就绪：window.QT\n' +
+        '%c青藤小站 · 蓝帆浏览器 6.0%c\n剧情调试接口：window.QT\n' +
+        '· QT.GameState.stageName() / QT.GameState.clues()\n' +
+        '· QT.Clock.now() / QT.Clock.elapsed()\n' +
         '· QT.Router.navigate("/diary.html")\n' +
-        '· QT.Dialog.alert("来自网页的消息")\n' +
-        '· QT.Effects.imageAnomaly("rain-window", { mode: "missing" })\n' +
-        '· QT.Effects.contentChange(".site-name", { text: "……" })\n' +
-        '· QT.Effects.registerVariant("home", "night", function (root) { /* 修改 DOM */ })\n' +
-        '· QT.Story.setStage(1) / QT.Story.defineBeat(...)\n' +
-        '· 详细说明见 docs/EXTENDING.md',
+        '· QT.Game.restart() 重新开始',
         'color:#1c4f6b;font-weight:bold;font-size:13px',
         'color:#555'
       );
@@ -8588,7 +13189,6 @@ button {
     start();
   }
 })();
-
-</script>
-                </body>
+  </script>
+</body>
 </html>
